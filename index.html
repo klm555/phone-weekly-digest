@@ -125,19 +125,21 @@
   }
   .edition-badge {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
-    padding: 4px 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 6px 12px;
     border-radius: 999px;
     background: var(--surface-alt);
-    color: var(--ink-muted);
+    color: var(--ink);
     white-space: nowrap;
+    border: 1px solid var(--line);
   }
   .refresh-btn {
     border: 1px solid var(--line);
     background: var(--surface);
     color: var(--ink);
-    font-size: 12px;
-    padding: 4px 9px;
+    font-size: 14px;
+    padding: 5px 10px;
     border-radius: 999px;
     cursor: pointer;
   }
@@ -299,6 +301,7 @@
   .card {
     background: var(--surface);
     border: 1px solid var(--line);
+    border-left: 4px solid var(--unread);
     border-radius: 14px;
     padding: 15px 16px;
     box-shadow: var(--shadow);
@@ -309,15 +312,45 @@
   }
   .card.is-pinned {
     border-color: var(--pin);
+    border-left-color: var(--pin);
   }
   .card.is-read {
-    opacity: 0.68;
+    border-left-color: var(--line);
+    background: var(--surface-alt);
+    opacity: 0.65;
   }
   .card-top {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 8px;
+  }
+  .card-top-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .check-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--unread);
+    background: var(--surface);
+    color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+  }
+  .check-circle.checked {
+    border-color: var(--ink-muted);
+    background: var(--ink-muted);
+    color: var(--bg);
   }
   .card-kicker {
     font-family: ui-monospace, SFMono-Regular, Menlo, sans-serif;
@@ -326,53 +359,21 @@
     color: var(--ink-muted);
     text-transform: uppercase;
     letter-spacing: 0.04em;
-  }
-  .card-actions {
-    display: flex;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-  .status-btn {
-    border: 1px solid var(--line);
-    background: var(--bg);
-    color: var(--ink-muted);
-    border-radius: 8px;
-    padding: 4px 9px;
-    font-size: 11.5px;
-    font-weight: 600;
-    cursor: pointer;
-    line-height: 1.2;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .status-btn.unread {
-    border-color: var(--unread);
-    color: var(--unread);
-    background: var(--unread-soft);
-  }
-  .status-btn.unread::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--unread);
-  }
-  .status-btn.read {
-    border-color: var(--line);
-    color: var(--ink-muted);
-    background: var(--surface-alt);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .pin-btn {
     border: 1px solid var(--line);
     background: var(--bg);
     color: var(--ink-muted);
     border-radius: 8px;
-    padding: 4px 8px;
+    padding: 4px 9px;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     line-height: 1.2;
+    flex-shrink: 0;
   }
   .pin-btn.pinned {
     border-color: var(--pin);
@@ -402,7 +403,16 @@
     padding-top: 8px;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .read-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--unread);
+  }
+  .card.is-read .read-label {
+    color: var(--ink-muted);
   }
   .link-btn {
     display: inline-flex;
@@ -411,11 +421,12 @@
     padding: 6px 12px;
     border-radius: 8px;
     border: 1px solid var(--line);
-    background: var(--surface-alt);
+    background: var(--surface);
     color: var(--ink);
     text-decoration: none;
     font-size: 12.5px;
     font-weight: 600;
+    margin-left: auto;
   }
   .link-btn:active { opacity: 0.7; }
   .empty-state {
@@ -442,8 +453,8 @@
         <h1 class="title">Woody's Digest</h1>
       </div>
       <div class="masthead-right">
-        <div class="edition-badge" id="progressBadge">안 읽음 0</div>
-        <button class="refresh-btn" id="refreshBtn" type="button">↻</button>
+        <div class="edition-badge" id="progressBadge">전체 0</div>
+        <button class="refresh-btn" id="refreshBtn" type="button" title="새로고침">↻</button>
       </div>
     </header>
 
@@ -499,6 +510,17 @@ function togglePin(id) {
   render();
 }
 
+function getTabTotals(m) {
+  let total = 0, read = 0;
+  (DATA[m] || []).forEach(issue => {
+    (issue.items || []).forEach(it => {
+      total += 1;
+      if (isRead(it.id)) read += 1;
+    });
+  });
+  return { total, read, unread: total - read };
+}
+
 function getAllPinnedItems() {
   const out = [];
   ["daily", "weekly"].forEach(m => {
@@ -508,6 +530,7 @@ function getAllPinnedItems() {
       });
     });
   });
+  out.sort((a, b) => (isRead(a.id) ? 1 : 0) - (isRead(b.id) ? 1 : 0));
   return out;
 }
 
@@ -517,16 +540,19 @@ function renderCard(it) {
   return `
     <article class="card ${it.span2 ? "span-2" : ""} ${read ? "is-read" : ""} ${pinned ? "is-pinned" : ""}">
       <div class="card-top">
-        <span class="card-kicker">${it.kicker}${it._issueDate ? " · " + it._issueDate : ""}</span>
-        <div class="card-actions">
-          <button class="pin-btn ${pinned ? "pinned" : ""}" type="button" data-pin="${it.id}">${pinned ? "📌 핀됨" : "📌 핀"}</button>
-          <button class="status-btn ${read ? "read" : "unread"}" type="button" data-read="${it.id}">${read ? "읽음 ✓" : "안 읽음"}</button>
+        <div class="card-top-left">
+          <button class="check-circle ${read ? "checked" : ""}" type="button" data-read="${it.id}" aria-label="${read ? "안 읽음으로 변경" : "읽음으로 표시"}">${read ? "✓" : ""}</button>
+          <span class="card-kicker">${it.kicker}${it._issueDate ? " · " + it._issueDate : ""}</span>
         </div>
+        <button class="pin-btn ${pinned ? "pinned" : ""}" type="button" data-pin="${it.id}">${pinned ? "📌 핀됨" : "📌 핀"}</button>
       </div>
       <h3 class="card-title">${it.title}</h3>
       ${it.meta ? `<div class="card-meta-line">${it.meta}</div>` : ""}
       <p class="card-body">${it.body}</p>
-      ${it.url ? `<div class="card-footer"><a class="link-btn" href="${it.url}" target="_blank" rel="noopener">더 읽기 ↗</a></div>` : ""}
+      <div class="card-footer">
+        <span class="read-label">${read ? "읽음" : "안 읽음"}</span>
+        ${it.url ? `<a class="link-btn" href="${it.url}" target="_blank" rel="noopener">더 읽기 ↗</a>` : ""}
+      </div>
     </article>
   `;
 }
@@ -573,12 +599,13 @@ function render() {
     });
   }
 
+  const totals = getTabTotals(mode);
+  document.getElementById("progressBadge").textContent = `${totals.read} / ${totals.total} 읽음`;
+
   const container = document.getElementById("issueContainer");
 
   if (filterMode === "pin") {
     const pinnedItems = getAllPinnedItems();
-    const unreadPinned = pinnedItems.filter(it => !isRead(it.id)).length;
-    document.getElementById("progressBadge").textContent = `📌 ${pinnedItems.length} · 안 읽음 ${unreadPinned}`;
     if (pinnedItems.length === 0) {
       container.innerHTML = '<div class="empty-state">아직 핀(📌)으로 고정한 글이 없어요.</div>';
     } else {
@@ -591,18 +618,18 @@ function render() {
   const issue = list.find(x => x.id === selectedIssueId) || list[0];
   if (!issue) {
     container.innerHTML = '<div class="empty-state">아직 등록된 다이제스트가 없어요.</div>';
-    document.getElementById("progressBadge").textContent = "안 읽음 0";
     return;
   }
-
-  const unreadCount = issue.items.filter(it => !isRead(it.id)).length;
-  document.getElementById("progressBadge").textContent = unreadCount > 0 ? `안 읽음 ${unreadCount}` : "모두 읽음 ✓";
 
   let visibleItems = issue.items.slice();
   if (filterMode === "unread") {
     visibleItems = visibleItems.filter(it => !isRead(it.id));
   }
-  visibleItems.sort((a, b) => (isPinned(b.id) ? 1 : 0) - (isPinned(a.id) ? 1 : 0));
+  visibleItems.sort((a, b) => {
+    const readDiff = (isRead(a.id) ? 1 : 0) - (isRead(b.id) ? 1 : 0);
+    if (readDiff !== 0) return readDiff;
+    return (isPinned(b.id) ? 1 : 0) - (isPinned(a.id) ? 1 : 0);
+  });
 
   let html = `
     <div class="issue-header">
@@ -661,7 +688,13 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
   };
 });
 
-document.getElementById("refreshBtn").onclick = () => loadData();
+document.getElementById("refreshBtn").onclick = async () => {
+  if ("serviceWorker" in navigator) {
+    const regs = await navigator.serviceWorker.getRegistrations();
+    await Promise.all(regs.map(r => r.update()));
+  }
+  loadData();
+};
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
