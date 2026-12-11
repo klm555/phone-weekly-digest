@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T18:20:09+09:00",
+  "updated_at": "2026-12-11T18:29:43+09:00",
   "daily": [
     {
       "id": "daily-2026-12-10-wsp",
@@ -484,6 +484,24 @@
       ]
     },
     {
+      "id": "daily-2026-12-03-cmame-pm",
+      "label": "12/03 CMAME ②",
+      "date": "2026-12-03 Thursday",
+      "headline": "CMAME Vol. 464 오늘의 논문 (원타임 ②)",
+      "sub": "2026-12-03 저녁 원타임 · 한 문장 내 한·영 60:40 · ELI5",
+      "items": [
+        {
+          "id": "d-20261203-paper-pm",
+          "kicker": "CMAME VOL. 464 · 2026-12-01 공개",
+          "title": "Large Language Models and their awareness of mechanics and spatial geometry",
+          "meta": "Universität Innsbruck · University of Augsburg · 2026-12-01 공개",
+          "body": "LLM이 글로 된 설명만 보고 3D 기계 부품과 dynamic systems를 얼마나 정확히 simulate할 수 있는지 MecEng라는 84개 task benchmark로 test해 본 연구예요. Rigid-body 문제에서는 최고 proprietary LLM이 91.4%, open-weight 모델(qwen3.6:27b)이 82.1%를 기록했지만, 3D finite-element mesh까지 짜야 하는 flexible 부품은 최고 모델도 65% 안팎에 머물렀어요. 특히 code는 에러 없이 잘 돌아가는데도 물리적·기하학적 제약 조건을 슬쩍 틀리는 hidden errors가 17.1%나 나와서, 아직 LLMs의 spatial mechanics 감각엔 분명한 한계가 있음을 보여줍니다.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045782526008960",
+          "span2": true
+        }
+      ]
+    },
+    {
       "id": "daily-2026-12-03-cs",
       "label": "12/03 C&S",
       "date": "2026-12-03 Thursday",
@@ -497,6 +515,24 @@
           "meta": "Brno Univ. of Technology · Univ. of Rostock",
           "body": "복잡한 구조물 FEM 해석에서 입력 불확실성에 따라 여러 outputs(QoIs)가 동시에 달라질 때, 각 출력마다 따로 샘플링하지 않고 adaptive active learning으로 Polynomial Chaos Expansion(PCE) surrogate model을 한 번에 학습하는 방법이에요. 핵심은 아직 안 가 본 input space를 고르게 살피면서도 여러 출력의 variance가 크게 요동치는 지점을 우선 골라 다음 샘플을 추가하는 거예요. 덕분에 기존 Latin Hypercube Sampling보다 worst-case error를 줄이고 여러 물리량을 동시에 안정적으로 예측해 계산 비용을 아낄 수 있습니다.",
           "url": "https://www.sciencedirect.com/science/article/pii/S0045794926004736",
+          "span2": true
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-12-03-cmame-am",
+      "label": "12/03 CMAME ①",
+      "date": "2026-12-03 Thursday",
+      "headline": "CMAME Vol. 464 오늘의 논문 (원타임 ①)",
+      "sub": "2026-12-03 새벽 원타임 · 한 문장 내 한·영 60:40 · ELI5",
+      "items": [
+        {
+          "id": "d-20261203-paper-am",
+          "kicker": "CMAME VOL. 464",
+          "title": "A GPU-accelerated co-simulation framework coupling level-set DEM and peridynamics for modeling particle breakage",
+          "meta": "Zhejiang Univ. · Kyoto Univ. · HKUST",
+          "body": "모래나 자갈 같은 입자(granular materials)가 눌려 부서질 때, 금이 가는 과정(fracture)과 쪼개진 조각들의 모양을 동시에 정확히 계산하려면 시간이 엄청나게 오래 걸립니다. 이 논문은 입자 모양과 충돌을 잘 추적하는 LSDEM과 균열을 잘 푸는 peridynamics (PD) 두 시뮬레이션을 GPU에서 한 팀으로 묶었습니다. 덕분에 부서진 조각들이 서로 겹치지 않게 깔끔히(watertight) 재구성하면서도, 기존 4-CPU 병렬 방식보다 10배 이상 빠른 속도(one-order-of-magnitude speedup)로 연속 파쇄를 시뮬레이션하는 데 성공했습니다.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045782526008248",
           "span2": true
         }
       ]
