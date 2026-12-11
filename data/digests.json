@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-11T18:29:43+09:00",
+  "updated_at": "2026-12-11T19:05:00+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-11-journal",
+      "label": "12/11 CMAME",
+      "date": "2026-12-11 Friday",
+      "headline": "CMAME Vol. 465 오늘의 논문",
+      "sub": "매일 06:30 자동 업데이트 · 한 문장 내 한·영 60:40 · ELI5",
+      "items": [
+        {
+          "id": "d-20261211-paper",
+          "kicker": "CMAME VOL. 465 · 2026-12-10 공개",
+          "title": "Endowing phase-field fracture models with custom strength criteria",
+          "meta": "Univ. of Pisa · Univ. of Udine · IIT Jammu · Univ. of Michigan · 2026-12-10 공개",
+          "body": "phase-field fracture model은 crack을 뾰족한 선 대신 damage field로 부드럽게 퍼뜨려 계산하는 방법인데, multiaxial stress가 걸릴 때 정확히 어느 응력에서 crack이 시작되는지를 원하는 strength criterion대로 맞추기가 늘 어려운 숙제였어요. 기존에는 free energy를 쪼개거나(energy split) phase-field 방정식의 driving force를 직접 손보거나 plastic strain 같은 internal variable을 더했는데, 그러면 stiffness 감소와 strength criterion이 서로 엮여 따로 조절하기 힘들었어요. 이 연구는 dissipation potential을 현재 재료 상태(state)에 의존하게 만들어서 elastic degradation과 strength criterion을 두 개의 독립적인 손잡이로 분리했어요. 덕분에 proportional·non-proportional loading에서 elastic domain이 strain·stress space에서 어떻게 움직이는지 해석적으로 보이고, 여러 analytical strength surface에 대해 biaxial specimen의 multiaxial crack nucleation을 numerical simulation으로 재현했어요.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045782526008959",
+          "span2": true
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-10-wsp",
       "label": "12/10 WSP",
@@ -51,6 +69,24 @@
       ]
     },
     {
+      "id": "daily-2026-12-10-journal",
+      "label": "12/10 C&S",
+      "date": "2026-12-10 Thursday",
+      "headline": "Computers & Structures Vol. 335 오늘의 논문",
+      "sub": "매일 06:30 자동 업데이트 · 한 문장 내 한·영 60:40 · ELI5",
+      "items": [
+        {
+          "id": "d-20261210-paper",
+          "kicker": "C&S VOL. 335 · 2026-12-10 공개",
+          "title": "Predicting specific energy absorption capacity in modified auxetic 3D re-entrant honeycomb structures via symbolic regression",
+          "meta": "Helmut Schmidt Univ. (Hamburg) · 2026-12-10 공개",
+          "body": "auxetic honeycomb은 눌리면 옆으로 퍼지는 negative Poisson’s ratio 덕분에 충격 에너지 흡수재로 인기가 많은데, geometry가 조금만 바뀌어도 specific energy absorption(SEA)이 크게 출렁여서 예측이 까다로워요. 이 연구는 152개의 ABAQUS stress–strain curve로 PySR symbolic regression을 돌려서, 여섯 개 geometric parameter로 SEA를 계산하는 closed-form equation 하나를 뽑아냈어요. 그 equation은 독립 test set 20개에서 MAPE 22.79%로 같은 조건의 ANN(24.74%)보다 조금 더 정확했고, 무엇보다 사람이 읽고 미분할 수 있는 formula로 남았어요. elasticity 분석에서는 cell size가 압도적으로 중요하고(4.67) strut thickness·length·waist는 보조 역할이라서, design할 때 어디를 먼저 만져야 하는지가 바로 보여요.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S004579492600489X",
+          "span2": true
+        }
+      ]
+    },
+    {
       "id": "daily-2026-12-09-wsp",
       "label": "12/09 WSP",
       "date": "2026-12-09 Wednesday",
@@ -96,6 +132,24 @@
           "meta": "Independent Researcher · 2026-11-14 공개",
           "body": "모델을 한 번도 실행(forward pass)하지 않고 fine-tuned checkpoint의 weight 차이만 통계적으로 읽어내어 숨겨진 backdoor trigger 단어를 찾아내는 방법이에요. SmolLM2-360M과 GPT-2-medium의 14개 backdoor 실험에서 모두 rank 1로 정확한 trigger token을 맞혔지만, 공격자가 이 탐지 통계를 loss에 penalty로 넣고 학습하면 회피할 수 있다는 한계도 함께 밝혔어요.",
           "url": "https://arxiv.org/abs/2611.19304"
+        }
+      ]
+    },
+    {
+      "id": "daily-2026-12-09-journal",
+      "label": "12/09 CMAME",
+      "date": "2026-12-09 Wednesday",
+      "headline": "CMAME Vol. 465 오늘의 논문",
+      "sub": "매일 06:30 자동 업데이트 · 한 문장 내 한·영 60:40 · ELI5",
+      "items": [
+        {
+          "id": "d-20261209-paper",
+          "kicker": "CMAME VOL. 465 · 2026-12-09 공개",
+          "title": "A non-intrusive reduced order model: Sparse Gaussian process-enhanced proper generalized decomposition (SGP-PGD)",
+          "meta": "Beijing Institute of Technology · 2026-12-09 공개",
+          "body": "parameter를 바꿔가며 수천 번 simulation하는 대신 몇 개의 low-rank mode로 요약해 빠르게 답하는 reduced-order model(ROM)이 있는데, 기존 방법은 governing equation을 직접 건드려야 하거나(intrusive) parameter 조합을 격자처럼 미리 깔아야 했어요. 이 연구는 PGD(proper generalized decomposition)의 mode를 Gaussian process로 보고 Bayesian하게 추론하는 SGP-PGD를 제안해서, equation은 그대로 두고 data만으로 mode를 배우는 non-intrusive ROM을 만들었어요. variational inference로 inducing point를 sparse하게 골라 계산을 줄이고, posterior variance를 이용해 mode 복잡도와 다음 sampling point를 스스로 정하는 fully automatic framework예요. Kirchhoff–Love plate와 Duffing oscillator로 검증한 뒤 flexible multibody system의 dynamic prediction과 uncertainty quantification에 적용해, online 단계가 아주 빠르다는 걸 보였어요.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045782526008315",
+          "span2": true
         }
       ]
     },
