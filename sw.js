@@ -1,4 +1,4 @@
-const CACHE_NAME = "woody-digest-v1";
+const CACHE_NAME = "woody-digest-v2";
 const SHELL_ASSETS = [
   "./",
   "./index.html",

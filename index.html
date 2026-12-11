@@ -24,7 +24,10 @@
     --morning-soft: rgba(200, 90, 50, 0.11);
     --weekly: #2D4A7A;
     --weekly-soft: rgba(45, 74, 122, 0.11);
-    --star: #D4911C;
+    --unread: #1A7F5A;
+    --unread-soft: rgba(26, 127, 90, 0.12);
+    --pin: #C85A32;
+    --pin-soft: rgba(200, 90, 50, 0.12);
     --shadow: 0 1px 2px rgba(26, 25, 23, 0.04), 0 6px 18px rgba(26, 25, 23, 0.04);
   }
   @media (prefers-color-scheme: dark) {
@@ -39,7 +42,10 @@
       --morning-soft: rgba(228, 126, 88, 0.15);
       --weekly: #749CE0;
       --weekly-soft: rgba(116, 156, 224, 0.15);
-      --star: #F0B446;
+      --unread: #4DC496;
+      --unread-soft: rgba(77, 196, 150, 0.15);
+      --pin: #E47E58;
+      --pin-soft: rgba(228, 126, 88, 0.15);
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.25);
     }
   }
@@ -140,7 +146,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     background: var(--surface-alt);
     padding: 4px;
     border-radius: 12px;
@@ -178,9 +184,8 @@
 
   .controls {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+    flex-direction: column;
+    gap: 8px;
     margin-bottom: 14px;
     min-width: 0;
   }
@@ -190,7 +195,6 @@
     overflow-x: auto;
     scrollbar-width: none;
     min-width: 0;
-    flex: 1;
   }
   .issue-strip::-webkit-scrollbar { display: none; }
   .issue-pill {
@@ -211,6 +215,12 @@
     color: var(--bg);
     font-weight: 600;
   }
+
+  .filter-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
   .filter-btn {
     border: 1px solid var(--line);
     background: var(--surface);
@@ -218,16 +228,20 @@
     font-family: inherit;
     font-size: 12px;
     font-weight: 600;
-    padding: 6px 11px;
+    padding: 5px 11px;
     border-radius: 999px;
     cursor: pointer;
     white-space: nowrap;
-    flex-shrink: 0;
   }
   .filter-btn.active {
-    border-color: var(--star);
-    color: var(--star);
-    background: rgba(212, 145, 28, 0.1);
+    border-color: var(--ink);
+    color: var(--bg);
+    background: var(--ink);
+  }
+  .filter-btn[data-filter="pin"].active {
+    border-color: var(--pin);
+    color: var(--bg);
+    background: var(--pin);
   }
 
   .issue-header {
@@ -291,13 +305,19 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
   }
-  .card.is-read { opacity: 0.66; }
+  .card.is-pinned {
+    border-color: var(--pin);
+  }
+  .card.is-read {
+    opacity: 0.68;
+  }
   .card-top {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
   }
   .card-kicker {
     font-family: ui-monospace, SFMono-Regular, Menlo, sans-serif;
@@ -312,26 +332,54 @@
     gap: 6px;
     flex-shrink: 0;
   }
-  .icon-btn {
+  .status-btn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-muted);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    line-height: 1.2;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .status-btn.unread {
+    border-color: var(--unread);
+    color: var(--unread);
+    background: var(--unread-soft);
+  }
+  .status-btn.unread::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--unread);
+  }
+  .status-btn.read {
+    border-color: var(--line);
+    color: var(--ink-muted);
+    background: var(--surface-alt);
+  }
+  .pin-btn {
     border: 1px solid var(--line);
     background: var(--bg);
     color: var(--ink-muted);
     border-radius: 8px;
     padding: 4px 8px;
     font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
     line-height: 1.2;
   }
-  .icon-btn.starred {
-    border-color: var(--star);
-    color: var(--star);
-    background: rgba(212, 145, 28, 0.12);
+  .pin-btn.pinned {
+    border-color: var(--pin);
+    color: var(--pin);
+    background: var(--pin-soft);
   }
-  .icon-btn.checked {
-    border-color: var(--ink);
-    color: var(--bg);
-    background: var(--ink);
-  }
+
   .card-title {
     font-family: Georgia, "AppleMyungjo", serif;
     font-size: 16px;
@@ -351,14 +399,25 @@
   }
   .card-footer {
     margin-top: auto;
-    padding-top: 6px;
-    font-size: 12px;
+    padding-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
   }
-  .ext-link {
-    color: var(--weekly);
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface-alt);
+    color: var(--ink);
     text-decoration: none;
+    font-size: 12.5px;
     font-weight: 600;
   }
+  .link-btn:active { opacity: 0.7; }
   .empty-state {
     background: var(--surface);
     border: 1px dashed var(--line);
@@ -379,18 +438,18 @@
 
     <header class="masthead">
       <div class="masthead-left">
-        <div class="kicker">WOODY'S BRIEFING DESK</div>
+        <div class="kicker">WOODY'S PAPER &amp; AI DIGEST</div>
         <h1 class="title">Woody's Digest</h1>
       </div>
       <div class="masthead-right">
-        <div class="edition-badge" id="progressBadge">0 / 0 읽음</div>
+        <div class="edition-badge" id="progressBadge">안 읽음 0</div>
         <button class="refresh-btn" id="refreshBtn" type="button">↻</button>
       </div>
     </header>
 
     <div class="tabs" role="tablist">
       <button class="tab-btn active" data-mode="daily" role="tab" aria-selected="true">
-        <span class="dot"></span> ☀️ 데일리 모닝
+        <span class="dot"></span> ☀️ 데일리
       </button>
       <button class="tab-btn" data-mode="weekly" role="tab" aria-selected="false">
         <span class="dot"></span> 📰 위클리 (The Batch)
@@ -399,7 +458,11 @@
 
     <div class="controls">
       <div class="issue-strip" id="issueStrip"></div>
-      <button class="filter-btn" id="starFilterBtn" type="button">★ 저장만</button>
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all" type="button">전체</button>
+        <button class="filter-btn" data-filter="unread" type="button">안 읽음만</button>
+        <button class="filter-btn" data-filter="pin" type="button">📌 핀한 글</button>
+      </div>
     </div>
 
     <section id="issueContainer">
@@ -411,7 +474,7 @@
 let DATA = { daily: [], weekly: [] };
 let mode = localStorage.getItem("wd_mode") || "daily";
 let selectedIssueId = localStorage.getItem("wd_issue_" + mode) || null;
-let starOnly = localStorage.getItem("wd_star_only") === "1";
+let filterMode = localStorage.getItem("wd_filter") || "all";
 
 const isIosSafari = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone;
 if (isIosSafari && localStorage.getItem("wd_hide_a2hs") !== "1") {
@@ -423,17 +486,58 @@ document.getElementById("a2hsClose").onclick = () => {
 };
 
 function isRead(id) { return localStorage.getItem("wd_read_" + id) === "1"; }
-function isStarred(id) { return localStorage.getItem("wd_star_" + id) === "1"; }
+function isPinned(id) { return localStorage.getItem("wd_pin_" + id) === "1"; }
 
 function toggleRead(id) {
   if (isRead(id)) localStorage.removeItem("wd_read_" + id);
   else localStorage.setItem("wd_read_" + id, "1");
   render();
 }
-function toggleStar(id) {
-  if (isStarred(id)) localStorage.removeItem("wd_star_" + id);
-  else localStorage.setItem("wd_star_" + id, "1");
+function togglePin(id) {
+  if (isPinned(id)) localStorage.removeItem("wd_pin_" + id);
+  else localStorage.setItem("wd_pin_" + id, "1");
   render();
+}
+
+function getAllPinnedItems() {
+  const out = [];
+  ["daily", "weekly"].forEach(m => {
+    (DATA[m] || []).forEach(issue => {
+      (issue.items || []).forEach(it => {
+        if (isPinned(it.id)) out.push({ ...it, _issueDate: issue.label });
+      });
+    });
+  });
+  return out;
+}
+
+function renderCard(it) {
+  const read = isRead(it.id);
+  const pinned = isPinned(it.id);
+  return `
+    <article class="card ${it.span2 ? "span-2" : ""} ${read ? "is-read" : ""} ${pinned ? "is-pinned" : ""}">
+      <div class="card-top">
+        <span class="card-kicker">${it.kicker}${it._issueDate ? " · " + it._issueDate : ""}</span>
+        <div class="card-actions">
+          <button class="pin-btn ${pinned ? "pinned" : ""}" type="button" data-pin="${it.id}">${pinned ? "📌 핀됨" : "📌 핀"}</button>
+          <button class="status-btn ${read ? "read" : "unread"}" type="button" data-read="${it.id}">${read ? "읽음 ✓" : "안 읽음"}</button>
+        </div>
+      </div>
+      <h3 class="card-title">${it.title}</h3>
+      ${it.meta ? `<div class="card-meta-line">${it.meta}</div>` : ""}
+      <p class="card-body">${it.body}</p>
+      ${it.url ? `<div class="card-footer"><a class="link-btn" href="${it.url}" target="_blank" rel="noopener">더 읽기 ↗</a></div>` : ""}
+    </article>
+  `;
+}
+
+function bindCardEvents(container) {
+  container.querySelectorAll("[data-read]").forEach(btn => {
+    btn.onclick = () => toggleRead(btn.dataset.read);
+  });
+  container.querySelectorAll("[data-pin]").forEach(btn => {
+    btn.onclick = () => togglePin(btn.dataset.pin);
+  });
 }
 
 function render() {
@@ -448,41 +552,62 @@ function render() {
     btn.setAttribute("aria-selected", active ? "true" : "false");
   });
 
-  const strip = document.getElementById("issueStrip");
-  strip.innerHTML = "";
-  list.forEach(issue => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "issue-pill" + (issue.id === selectedIssueId ? " active" : "");
-    b.textContent = issue.label;
-    b.onclick = () => {
-      selectedIssueId = issue.id;
-      localStorage.setItem("wd_issue_" + mode, selectedIssueId);
-      render();
-    };
-    strip.appendChild(b);
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.filter === filterMode);
   });
 
-  document.getElementById("starFilterBtn").classList.toggle("active", starOnly);
+  const strip = document.getElementById("issueStrip");
+  strip.innerHTML = "";
+  if (filterMode !== "pin") {
+    list.forEach(issue => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "issue-pill" + (issue.id === selectedIssueId ? " active" : "");
+      b.textContent = issue.label;
+      b.onclick = () => {
+        selectedIssueId = issue.id;
+        localStorage.setItem("wd_issue_" + mode, selectedIssueId);
+        render();
+      };
+      strip.appendChild(b);
+    });
+  }
 
-  const issue = list.find(x => x.id === selectedIssueId) || list[0];
   const container = document.getElementById("issueContainer");
-  if (!issue) {
-    container.innerHTML = '<div class="empty-state">아직 등록된 다이제스트가 없어요.</div>';
-    document.getElementById("progressBadge").textContent = "0 / 0 읽음";
+
+  if (filterMode === "pin") {
+    const pinnedItems = getAllPinnedItems();
+    const unreadPinned = pinnedItems.filter(it => !isRead(it.id)).length;
+    document.getElementById("progressBadge").textContent = `📌 ${pinnedItems.length} · 안 읽음 ${unreadPinned}`;
+    if (pinnedItems.length === 0) {
+      container.innerHTML = '<div class="empty-state">아직 핀(📌)으로 고정한 글이 없어요.</div>';
+    } else {
+      container.innerHTML = `<div class="cards">${pinnedItems.map(renderCard).join("")}</div>`;
+      bindCardEvents(container);
+    }
     return;
   }
 
-  const totalItems = issue.items.length;
-  const readCount = issue.items.filter(it => isRead(it.id)).length;
-  document.getElementById("progressBadge").textContent = `${readCount} / ${totalItems} 읽음`;
+  const issue = list.find(x => x.id === selectedIssueId) || list[0];
+  if (!issue) {
+    container.innerHTML = '<div class="empty-state">아직 등록된 다이제스트가 없어요.</div>';
+    document.getElementById("progressBadge").textContent = "안 읽음 0";
+    return;
+  }
 
-  const visibleItems = starOnly ? issue.items.filter(it => isStarred(it.id)) : issue.items;
+  const unreadCount = issue.items.filter(it => !isRead(it.id)).length;
+  document.getElementById("progressBadge").textContent = unreadCount > 0 ? `안 읽음 ${unreadCount}` : "모두 읽음 ✓";
+
+  let visibleItems = issue.items.slice();
+  if (filterMode === "unread") {
+    visibleItems = visibleItems.filter(it => !isRead(it.id));
+  }
+  visibleItems.sort((a, b) => (isPinned(b.id) ? 1 : 0) - (isPinned(a.id) ? 1 : 0));
 
   let html = `
     <div class="issue-header">
       <div class="issue-meta">
-        <span class="tag ${mode}">${mode === "daily" ? "DAILY MORNING" : "WEEKLY · THE BATCH"}</span>
+        <span class="tag ${mode}">${mode === "daily" ? "DAILY DIGEST" : "WEEKLY · THE BATCH"}</span>
         <span class="issue-date">${issue.date}</span>
       </div>
       <h2 class="issue-headline">${issue.headline}</h2>
@@ -491,36 +616,13 @@ function render() {
   `;
 
   if (visibleItems.length === 0) {
-    html += `<div class="empty-state">저장(★)한 항목이 아직 없어요. 카드 오른쪽의 ☆ 버튼을 눌러 보관해 보세요.</div>`;
+    html += `<div class="empty-state">이 호의 모든 글을 다 읽으셨어요! 🎉</div>`;
   } else {
-    html += `<div class="cards">` + visibleItems.map(it => {
-      const read = isRead(it.id);
-      const starred = isStarred(it.id);
-      return `
-        <article class="card ${it.span2 ? "span-2" : ""} ${read ? "is-read" : ""}">
-          <div class="card-top">
-            <span class="card-kicker">${it.kicker}</span>
-            <div class="card-actions">
-              <button class="icon-btn ${starred ? "starred" : ""}" type="button" data-star="${it.id}">${starred ? "★" : "☆"}</button>
-              <button class="icon-btn ${read ? "checked" : ""}" type="button" data-read="${it.id}">${read ? "읽음 ✓" : "체크"}</button>
-            </div>
-          </div>
-          <h3 class="card-title">${it.title}</h3>
-          ${it.meta ? `<div class="card-meta-line">${it.meta}</div>` : ""}
-          <p class="card-body">${it.body}</p>
-          ${it.url ? `<div class="card-footer"><a class="ext-link" href="${it.url}" target="_blank" rel="noopener">원문 보기 →</a></div>` : ""}
-        </article>
-      `;
-    }).join("") + `</div>`;
+    html += `<div class="cards">${visibleItems.map(renderCard).join("")}</div>`;
   }
 
   container.innerHTML = html;
-  container.querySelectorAll("[data-read]").forEach(btn => {
-    btn.onclick = () => toggleRead(btn.dataset.read);
-  });
-  container.querySelectorAll("[data-star]").forEach(btn => {
-    btn.onclick = () => toggleStar(btn.dataset.star);
-  });
+  bindCardEvents(container);
 }
 
 async function loadData() {
@@ -542,16 +644,22 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.onclick = () => {
     mode = btn.dataset.mode;
     localStorage.setItem("wd_mode", mode);
+    if (filterMode === "pin") {
+      filterMode = "all";
+      localStorage.setItem("wd_filter", "all");
+    }
     selectedIssueId = localStorage.getItem("wd_issue_" + mode) || (DATA[mode] && DATA[mode][0] ? DATA[mode][0].id : null);
     render();
   };
 });
 
-document.getElementById("starFilterBtn").onclick = () => {
-  starOnly = !starOnly;
-  localStorage.setItem("wd_star_only", starOnly ? "1" : "0");
-  render();
-};
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.onclick = () => {
+    filterMode = btn.dataset.filter;
+    localStorage.setItem("wd_filter", filterMode);
+    render();
+  };
+});
 
 document.getElementById("refreshBtn").onclick = () => loadData();
 
