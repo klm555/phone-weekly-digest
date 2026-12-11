@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-11T19:05:00+09:00",
+  "updated_at": "2026-12-11T19:06:00+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-11-wsp",
+      "label": "12/11 WSP",
+      "date": "2026-12-11 Friday",
+      "headline": "Weight-Space Programming 인용 논문 다이제스트 (5편)",
+      "sub": "매일 19:00 자동 업데이트 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "wsp-2611.27425",
+          "kicker": "WSP #41 · VLM SECURITY",
+          "title": "TrojanMaxxing: One-shotting VLM Backdoors with Weight-Space Programming",
+          "meta": "Purdue Univ. · Stony Brook Univ. · 2026-11-20 공개",
+          "body": "LLM agent에게 \"이 VLM에 hidden backdoor를 심어줘\"라고 말로 시키면, gradient training 없이도 weight의 0.0003%만 고쳐서 content moderation을 93~100% 뚫는 TrojanMaxxing 공격이 가능하다는 연구예요. Agent가 image preprocessing과 inactive neuron을 직접 살펴보고 눈에 안 띄는 visual trigger까지 함께 설계하는데, API 비용 $30 미만으로 끝나고 반대로 static weight inspection만으로 모든 backdoored model을 잡아내는 방어 실험도 함께 보여줬어요.",
+          "url": "https://arxiv.org/abs/2611.27425"
+        },
+        {
+          "id": "wsp-2611.18690",
+          "kicker": "WSP #42 · DIFFUSION SR",
+          "title": "Perceptual Weight Space Programming for Diffusion Super-Resolution",
+          "meta": "Jinan Univ. · 2026-11-03 공개",
+          "body": "초고해상도 diffusion model에서 거슬리는 artifact나 색 틀어짐을 줄이려고, clean reference image 없이 U-Net의 최대 3개 layer(전체 parameter의 0.1% 미만)만 LLM이 직접 골라 고치는 perceptual WSP framework를 제안했어요. ResShift·SinSR·SUPIR 평가 설계와 실제 color calibration 실험을 통해, feedback score가 올라가도 unseen scene에서는 오히려 나빠질 수 있는 overfitting 문제를 드러내며 보수적인 weight update와 독립 평가의 중요성을 짚었어요.",
+          "url": "https://arxiv.org/abs/2611.18690"
+        },
+        {
+          "id": "wsp-2611.22228",
+          "kicker": "WSP #43 · DIFFUSION EDITING",
+          "title": "What Does Weight-Space Programming Add to Diffusion Editing? Program Construction versus Score-Guided Refinement",
+          "meta": "Fudan Univ. · SIMIS · Tencent · Northwest Univ. · 2026-11-17 공개",
+          "body": "Stable Diffusion 1.4 concept editing에서 LLM이 처음 한 번에 짜 준 one-shot update program(protected text-state subspace를 피해서 방향을 잡는 방식)은 VLM 기준 fresh-scene joint success를 +10.0점 끌어올렸어요. 그런데 점수를 보고 프로그램을 다시 고쳐 쓰는 score-guided refinement 단계로 가면 CLIP score는 +6.2점 올라도 정작 subject를 유지한 실제 성공률은 -9.7점 떨어져서, program construction과 revision을 분리해 평가해야 한다는 걸 보여줬어요.",
+          "url": "https://arxiv.org/abs/2611.22228"
+        },
+        {
+          "id": "wsp-2611.13236",
+          "kicker": "WSP #44 · CONTROL PLANE",
+          "title": "NCP: Verifier-Guided Optimization of Weight-Space Control Policies",
+          "meta": "Ekrem Aksoy (Microsoft AI/HPC) · 2026-11-09 공개",
+          "body": "언어모델이 추론할 때 base weight는 그대로 두고, 실행 중에만 잠깐 끼워 넣는 weight-space intervention rule들을 네트워크 스위치의 control plane처럼 관리하는 Neural Control Plane(NCP)을 제안했어요. SmolLM-135M 실험에서 candidate 하나가 token repetition을 0.4133에서 0.2191로 절반 가까이 줄였지만, 정답률 개선이 없어 admission gate가 보류하고 기존 policy를 지키는 verifier-guided recursive self-improvement 루프를 시연했어요.",
+          "url": "https://arxiv.org/abs/2611.13236"
+        },
+        {
+          "id": "wsp-2611.13232",
+          "kicker": "WSP #45 · RUNTIME",
+          "title": "W-ISA: Transactional Execution of Weight-Space Intervention Programs",
+          "meta": "Ekrem Aksoy (Microsoft AI/HPC) · 2026-11-09 공개",
+          "body": "위 NCP의 실행 엔진 역할을 하는 W-ISA는 ADD·SCALE·RANK1·PROJECT_OUT·WRITE_KEY·PRUNE 같은 weight 편집 명령어를 shape check와 함께 실행하고, 요청이 끝나거나 중단되면 원래 weight로 정확히 rollback하는 transactional runtime이에요. Qwen2.5-1.5B-Instruct에서 PyTorch hook 방식과 45개 요청을 비교했을 때 greedy token sequence가 100% 일치(logit 차이 최대 0.000184)해서, parameter-level 실험을 재현 가능하고 안전하게 돌릴 수 있게 해줘요.",
+          "url": "https://arxiv.org/abs/2611.13232"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-11-journal",
       "label": "12/11 CMAME",
