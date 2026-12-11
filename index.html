@@ -191,59 +191,219 @@
     margin-bottom: 14px;
     min-width: 0;
   }
-  .issue-strip {
+  .date-nav {
     display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    min-width: 0;
+    align-items: center;
+    gap: 8px;
   }
-  .issue-strip::-webkit-scrollbar { display: none; }
-  .issue-pill {
+  .nav-arrow {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
     border: 1px solid var(--line);
     background: var(--surface);
-    color: var(--ink-muted);
-    font-family: ui-monospace, SFMono-Regular, Menlo, sans-serif;
-    font-size: 12px;
-    padding: 6px 11px;
-    border-radius: 999px;
-    white-space: nowrap;
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 600;
     cursor: pointer;
-    flex-shrink: 0;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    justify-content: center;
+    flex-shrink: 0;
   }
-  .issue-pill.all-read {
-    opacity: 0.65;
+  .nav-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
   }
-  .issue-pill.active {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--bg);
-    font-weight: 600;
-    opacity: 1;
+  .nav-arrow:not(:disabled):active {
+    background: var(--surface-alt);
+  }
+  .date-picker-btn {
+    flex: 1;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    box-shadow: var(--shadow);
+  }
+  .date-picker-btn:active {
+    background: var(--surface-alt);
+  }
+  .date-picker-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .date-picker-caret {
+    font-size: 11px;
+    color: var(--ink-muted);
   }
   .pill-badge {
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 700;
-    padding: 1px 6px;
+    padding: 2px 7px;
     border-radius: 999px;
     background: var(--unread-soft);
     color: var(--unread);
-  }
-  .issue-pill.active .pill-badge {
-    background: var(--unread);
-    color: #fff;
+    flex-shrink: 0;
   }
   .pill-done {
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--ink-muted);
+    flex-shrink: 0;
   }
-  .issue-pill.active .pill-done {
-    color: var(--bg);
-    opacity: 0.85;
+
+  .archive-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 18, 15, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
+    backdrop-filter: blur(2px);
+  }
+  .archive-backdrop.open {
+    display: flex;
+  }
+  @media (min-width: 700px) {
+    .archive-backdrop {
+      align-items: center;
+      padding: 20px;
+    }
+  }
+  .archive-sheet {
+    width: 100%;
+    max-width: 560px;
+    max-height: 78vh;
+    background: var(--bg);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border: 1px solid var(--line);
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  @media (min-width: 700px) {
+    .archive-sheet {
+      border-radius: 18px;
+    }
+  }
+  .archive-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .archive-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .archive-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .archive-unread-toggle {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .archive-unread-toggle.active {
+    border-color: var(--unread);
+    background: var(--unread-soft);
+    color: var(--unread);
+  }
+  .archive-close {
+    border: 1px solid var(--line);
+    background: var(--surface-alt);
+    color: var(--ink);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .archive-body {
+    overflow-y: auto;
+    padding: 12px 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .archive-month-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin: 0 0 6px 2px;
+  }
+  .archive-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .archive-row {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+  }
+  .archive-row.active {
+    border-color: var(--ink);
+    background: var(--surface-alt);
+    box-shadow: inset 3px 0 0 var(--ink);
+  }
+  .archive-row-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .archive-row-date {
+    font-family: ui-monospace, SFMono-Regular, Menlo, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .archive-row-sub {
+    font-size: 12px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .filter-row {
@@ -496,7 +656,16 @@
     </div>
 
     <div class="controls">
-      <div class="issue-strip" id="issueStrip"></div>
+      <div class="date-nav" id="dateNav">
+        <button class="nav-arrow" id="prevIssueBtn" type="button" aria-label="이전 날짜">‹</button>
+        <button class="date-picker-btn" id="datePickerBtn" type="button" aria-label="날짜 목록 열기">
+          <span>📅</span>
+          <span class="date-picker-label" id="datePickerLabel">-</span>
+          <span id="datePickerStatus"></span>
+          <span class="date-picker-caret">▾</span>
+        </button>
+        <button class="nav-arrow" id="nextIssueBtn" type="button" aria-label="다음 날짜">›</button>
+      </div>
       <div class="filter-row">
         <button class="filter-btn active" data-filter="all" type="button">전체</button>
         <button class="filter-btn" data-filter="unread" type="button">안 읽음만</button>
@@ -509,11 +678,25 @@
     </section>
   </div>
 
+  <div class="archive-backdrop" id="archiveBackdrop" role="dialog" aria-modal="true" aria-label="날짜 목록">
+    <div class="archive-sheet">
+      <div class="archive-head">
+        <h2 class="archive-title">📅 날짜 선택</h2>
+        <div class="archive-head-actions">
+          <button class="archive-unread-toggle" id="archiveUnreadToggle" type="button">안 읽은 날만</button>
+          <button class="archive-close" id="archiveClose" type="button" aria-label="닫기">✕</button>
+        </div>
+      </div>
+      <div class="archive-body" id="archiveBody"></div>
+    </div>
+  </div>
+
 <script>
 let DATA = { daily: [], weekly: [] };
 let mode = localStorage.getItem("wd_mode") || "daily";
 let selectedIssueId = localStorage.getItem("wd_issue_" + mode) || null;
 let filterMode = localStorage.getItem("wd_filter") || "all";
+let archiveUnreadOnly = false;
 
 const isIosSafari = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone;
 if (isIosSafari && localStorage.getItem("wd_hide_a2hs") !== "1") {
@@ -610,26 +793,40 @@ function render() {
     btn.classList.toggle("active", btn.dataset.filter === filterMode);
   });
 
-  const strip = document.getElementById("issueStrip");
-  strip.innerHTML = "";
-  if (filterMode !== "pin") {
-    list.forEach(issue => {
-      const items = issue.items || [];
-      const unread = items.filter(it => !isRead(it.id)).length;
-      const allDone = items.length > 0 && unread === 0;
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "issue-pill" + (issue.id === selectedIssueId ? " active" : "") + (allDone ? " all-read" : "");
-      b.innerHTML = unread > 0
-        ? `${issue.label}<span class="pill-badge">${unread}</span>`
-        : `${issue.label}<span class="pill-done">✓</span>`;
-      b.onclick = () => {
-        selectedIssueId = issue.id;
+  const dateNav = document.getElementById("dateNav");
+  if (filterMode === "pin" || list.length === 0) {
+    dateNav.style.display = "none";
+  } else {
+    dateNav.style.display = "flex";
+    const idx = Math.max(0, list.findIndex(x => x.id === selectedIssueId));
+    const cur = list[idx];
+    const items = cur.items || [];
+    const unread = items.filter(it => !isRead(it.id)).length;
+    document.getElementById("datePickerLabel").textContent = cur.label;
+    document.getElementById("datePickerStatus").innerHTML = unread > 0
+      ? `<span class="pill-badge">${unread}</span>`
+      : `<span class="pill-done">✓</span>`;
+    const prevBtn = document.getElementById("prevIssueBtn");
+    const nextBtn = document.getElementById("nextIssueBtn");
+    prevBtn.disabled = idx >= list.length - 1;
+    nextBtn.disabled = idx <= 0;
+    prevBtn.onclick = () => {
+      if (idx < list.length - 1) {
+        selectedIssueId = list[idx + 1].id;
         localStorage.setItem("wd_issue_" + mode, selectedIssueId);
         render();
-      };
-      strip.appendChild(b);
-    });
+      }
+    };
+    nextBtn.onclick = () => {
+      if (idx > 0) {
+        selectedIssueId = list[idx - 1].id;
+        localStorage.setItem("wd_issue_" + mode, selectedIssueId);
+        render();
+      }
+    };
+  }
+  if (document.getElementById("archiveBackdrop").classList.contains("open")) {
+    renderArchive();
   }
 
   const totals = getTabTotals(mode);
@@ -699,6 +896,90 @@ async function loadData() {
     document.getElementById("issueContainer").innerHTML = '<div class="empty-state">데이터를 불러오지 못했어요. 새로고침해 주세요.</div>';
   }
 }
+
+function getMonthKey(issue) {
+  const m = (issue.date || "").match(/^(\d{4})-(\d{2})/);
+  return m ? `${m[1]}년 ${Number(m[2])}월` : "기타";
+}
+
+function renderArchive() {
+  const list = DATA[mode] || [];
+  const body = document.getElementById("archiveBody");
+  const toggleBtn = document.getElementById("archiveUnreadToggle");
+  toggleBtn.classList.toggle("active", archiveUnreadOnly);
+
+  const filtered = archiveUnreadOnly
+    ? list.filter(issue => (issue.items || []).some(it => !isRead(it.id)))
+    : list;
+
+  if (filtered.length === 0) {
+    body.innerHTML = '<div class="empty-state">안 읽은 글이 남은 날짜가 없어요! 🎉</div>';
+    return;
+  }
+
+  const groups = new Map();
+  filtered.forEach(issue => {
+    const key = getMonthKey(issue);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(issue);
+  });
+
+  body.innerHTML = "";
+  groups.forEach((issues, monthLabel) => {
+    const sec = document.createElement("div");
+    const h = document.createElement("div");
+    h.className = "archive-month-label";
+    h.textContent = monthLabel;
+    sec.appendChild(h);
+
+    const rows = document.createElement("div");
+    rows.className = "archive-list";
+    issues.forEach(issue => {
+      const items = issue.items || [];
+      const unread = items.filter(it => !isRead(it.id)).length;
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "archive-row" + (issue.id === selectedIssueId ? " active" : "");
+      row.innerHTML = `
+        <div class="archive-row-left">
+          <span class="archive-row-date">${issue.label} · ${(issue.date || "").split(" ")[1] || ""}</span>
+          <span class="archive-row-sub">${issue.headline || ""}</span>
+        </div>
+        ${unread > 0 ? `<span class="pill-badge">${unread}</span>` : `<span class="pill-done">✓</span>`}
+      `;
+      row.onclick = () => {
+        selectedIssueId = issue.id;
+        localStorage.setItem("wd_issue_" + mode, selectedIssueId);
+        closeArchive();
+        render();
+      };
+      rows.appendChild(row);
+    });
+    sec.appendChild(rows);
+    body.appendChild(sec);
+  });
+}
+
+function openArchive() {
+  renderArchive();
+  document.getElementById("archiveBackdrop").classList.add("open");
+}
+function closeArchive() {
+  document.getElementById("archiveBackdrop").classList.remove("open");
+}
+
+document.getElementById("datePickerBtn").onclick = openArchive;
+document.getElementById("archiveClose").onclick = closeArchive;
+document.getElementById("archiveUnreadToggle").onclick = () => {
+  archiveUnreadOnly = !archiveUnreadOnly;
+  renderArchive();
+};
+document.getElementById("archiveBackdrop").onclick = (e) => {
+  if (e.target.id === "archiveBackdrop") closeArchive();
+};
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeArchive();
+});
 
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.onclick = () => {
