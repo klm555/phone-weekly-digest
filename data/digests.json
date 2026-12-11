@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-11T19:06:00+09:00",
+  "updated_at": "2026-12-12T06:30:00+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-12-journal",
+      "label": "12/12 C&S",
+      "date": "2026-12-12 Saturday",
+      "headline": "Computers & Structures Vol. 335 오늘의 논문",
+      "sub": "매일 06:30 자동 업데이트 · 한 문장 내 한·영 60:40 · ELI5",
+      "items": [
+        {
+          "id": "d-20261212-paper",
+          "kicker": "C&S VOL. 335 · 2026-12-09 공개",
+          "title": "Membrane locking and ill-conditioning in energy-based physics-informed neural networks for curved beams: A hierarchic strain-rotation parametrisation",
+          "meta": "Doğuş Univ. (Türkiye) · 2026-12-09 공개",
+          "body": "굽은 보(curved beam)에 energy-based physics-informed neural network(Deep Energy Method)를 적용하면, 보가 얇아질수록 membrane·shear stiffness가 bending stiffness보다 (R/t)² 배 커져서 정확도가 크게 떨어지곤 해요. 이 논문은 hidden layer를 고정한 뒤 last-layer weights의 Ritz solution과 실제 trained network를 같은 feature space에서 비교해, 원인이 trial space의 locking뿐만 아니라 training 자체의 ill-conditioning에도 있음을 분리해 냈어요. 저자는 변위 대신 membrane strain, shear strain, rotation을 network가 출력하고 적분으로 displacement를 복원하는 hierarchic parametrisation을 제안했는데, R/t = 10⁴인 얇은 보에서도 deflection error를 0.54~3.6에서 9.0×10⁻⁸~1.2×10⁻⁵까지 낮추며 Ritz optimum에 도달했어요. 다만 같은 정확도 기준에서는 여전히 고전 curved Timoshenko finite element가 계산 비용 면에서 더 싸다는 점도 솔직하게 짚어 줬어요.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045794926004840",
+          "span2": true
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-11-wsp",
       "label": "12/11 WSP",
