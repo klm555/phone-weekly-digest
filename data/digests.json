@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-12T06:30:00+09:00",
+  "updated_at": "2026-12-12T19:05:00+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-12-wsp",
+      "label": "12/12 WSP",
+      "date": "2026-12-12 Saturday",
+      "headline": "Weight-Space Programming 인용 논문 다이제스트 (5편)",
+      "sub": "매일 19:00 자동 업데이트 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "wsp-2611.26450",
+          "kicker": "WSP #46 · EXACT CIRCUITS",
+          "title": "A CPU Inside an LLM: Zero-Gradient Compilation of Exact Circuits into Pretrained Weights",
+          "meta": "Independent Researcher (Tanmay Sah) · 2026-11-19 공개",
+          "body": "Pretrained LLM은 training data나 외부 Python interpreter 없이는 여러 자리 exact arithmetic에서 자꾸 틀리는데, 이 연구는 gradient training 없이 5단계 compiler로 deterministic logic circuit을 모델 weight 안에 직접 컴파일해 넣었어요. Mellin-GLU quadrature로 token마다 달라지는 RMSNorm scaling을 상쇄하고, width를 살짝 넓힌 뒤 Base-1000 token emission을 붙여 기존 자연어 실력은 그대로 지켰어요. 그 결과 6자리 사칙연산에서 Granite 4.2 3B가 99.17%, Qwen 3.5 4B가 100.00% 정확도를 찍었고, 문장 중간에 계산을 끝내고 자연어로 자연스럽게 이어 가는 능력도 98~100% 유지했어요.",
+          "url": "https://arxiv.org/abs/2611.26450"
+        },
+        {
+          "id": "wsp-2611.12954",
+          "kicker": "WSP #47 · PDE & PINN",
+          "title": "Physics2Weight: Direct Neural Network Architecture and Weight Generation from Physical Laws Using Large Language Models",
+          "meta": "NTT, Inc. (Japan) · 2026-11-07 공개",
+          "body": "편미분방정식(PDE)을 푸는 신경망인 PINN은 보통 gradient-based optimization으로 오래 학습해야 하는데, 이 논문은 LLM이 governing equation과 boundary condition만 읽고 network architecture 수정과 weight 생성을 한 번에 처리하는 Physics2Weight(PtW)를 제안했어요. 물리 법칙을 prompt에 녹이는 physics-constrained prompting과 방정식 구조를 network에 심는 architecture editing을 WSP의 반복 weight refinement와 묶어서 학습 없이 해를 구했어요. Heat·advection·Burgers'·Allen-Cahn 4가지 PDE 실험에서 기존 PINN보다 더 낮은 solution error를 기록했지만, nonlinear PDE에서는 governing equation residual을 완전히 0으로 줄이는 데 한계도 함께 보였어요.",
+          "url": "https://arxiv.org/abs/2611.12954"
+        },
+        {
+          "id": "wsp-2611.20566",
+          "kicker": "WSP #48 · PYTHON & BIO",
+          "title": "Weight-Space Programming Changes How an LLM Uses Python for Computational Biology",
+          "meta": "Makoto Sato · 2026-11-16 공개",
+          "body": "Claude Opus 5.5로 작은 모델인 Qwen3.5-0.8B의 weight를 gradient 없이 고쳤을 때, computational biology 문제에서 Python tool을 쓰는 방식이 어떻게 달라지는지 50개 문제·600쌍으로 뜯어본 연구예요. Weight editing 후 strict 정답이 44개에서 77개로, formatting 문제만 뺀 technically correct 정답이 64개에서 100개로 늘었고, 쓸데없는 repeated Python call도 1,834번에서 1,044번으로 크게 줄었어요. 흥미롭게도 원래 모델이 Python으로 맞는 값을 이미 계산해 두고도 최종 답안을 잘못 제출하던 케이스(64쌍 중 36쌍)를 weight edit이 바로잡아 줬다는 점을 확인했어요.",
+          "url": "https://arxiv.org/abs/2611.20566"
+        },
+        {
+          "id": "wsp-2611.11894",
+          "kicker": "WSP #49 · ROBOTICS VLA",
+          "title": "Distilling Instructions into Weights: Closed-Form Edits Fix a Robot Policy's Misreading",
+          "meta": "Northeastern Univ. · General Motors · 2026-11-09 공개",
+          "body": "로봇 vision-language-action 모델(π0.5)에 \"cube를 넣고 banana를 bowl에 넣어\"라고 시키면 bowl에 닿기도 전에 cube를 놓쳐 버리는데, 문장을 조금만 바꿔 말하면 잘 해내는 걸 보고 그 작동하는 문장의 내부 효과를 closed-form으로 VLM의 MLP weight에 심어 버렸어요. Held-out 128개 시드에서 성공률이 27번에서 106번으로 껑충 뛰었고, 전체 parameter의 0.16%만 저장하는 경량 버전도 효과를 거의 그대로 지켰어요. 반면 action head를 고치거나 perception·접촉 물리를 손대려는 시도는 효과가 없었고, 결국 이미 잘 통하는 input phrasing이 있을 때 그걸 weight로 distil하는 전략이 가장 잘 먹힌다는 걸 보여줬어요.",
+          "url": "https://arxiv.org/abs/2611.11894"
+        },
+        {
+          "id": "wsp-2611.24578",
+          "kicker": "WSP #50 · SELF-IMPROVEMENT",
+          "title": "BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization",
+          "meta": "CUHK-Shenzhen · NUS · Fudan Univ. · UIUC · Univ. of Melbourne · SJTU · 2026-11-18 공개",
+          "body": "AI가 prompt나 tool 같은 외부 harness를 고쳐 성능을 올려도 매 요청마다 context 비용을 또 내야 하는데, BaseRSI는 그 harness가 만들어 낸 성능 향상을 training 없이 base VLM 자체의 weight 안으로 흡수(internalization)시켜 버려요. ReGap으로 harness가 있을 때와 없을 때의 block별 activation 차이를 뽑고, ReKey가 그 신호를 몇 개 key-value neuron에 regression으로 써넣은 뒤 held-out 응답으로 강도를 조절해 round마다 모델 스스로 강해지도록 만들었어요. 10개 visual reasoning benchmark에서 prompting·harness evolution·fine-tuning을 모두 앞섰고, 결국 편집된 base model 혼자서도 원래 harness를 붙인 것보다 더 잘 풀게 됐어요.",
+          "url": "https://arxiv.org/abs/2611.24578"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-12-journal",
       "label": "12/12 C&S",
