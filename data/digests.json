@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-13T06:30:00+09:00",
+  "updated_at": "2026-12-13T19:08:00+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-13-wsp",
+      "label": "12/13 WSP",
+      "date": "2026-12-13 Sunday",
+      "headline": "Weight-Space Programming 인용 논문 다이제스트 (5편)",
+      "sub": "매일 19:00 자동 업데이트 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "wsp-2611.04268",
+          "kicker": "WSP #51 · IMAGE RESTORATION",
+          "title": "Weight-Space Programming for Improving Image-Restoration Diffusion Models: Technical Conjectures and a Recursive Improvement Loop",
+          "meta": "Nanjing Univ. of Science & Tech. · Doubao · 2026-11-03 공개",
+          "body": "Image restoration(deblurring, super-resolution, denoising, inpainting)에 쓰이는 diffusion UNet의 화질 문제를 gradient나 paired data, fine-tuning 없이 LLM의 직접 weight editing으로 고칠 수 있을지 3가지 technical conjecture를 세운 연구예요. Low-level signal-processing layer는 국소적이라 200번의 forward-pass 예산 안에 문제 layer를 찾고(C1) high-frequency filter norm scaling이나 output-bias channel 교정 같은 소수 weight direction 수정으로 PSNR과 perceptual quality를 높일 수 있으며(C2), diagnose→edit→evaluate→re-diagnose를 반복하는 recursive loop로 개선 효과를 누적할 수 있다(C3)고 제안해요. 아직 실험 검증 전인 conjectural manuscript지만, PyTorch-style deployment pipeline과 benchmark 윤곽을 함께 제시해 vision 영역의 minimal recursive self-improvement(RSI) 연구 방향을 열었어요.",
+          "url": "https://arxiv.org/abs/2611.04268"
+        },
+        {
+          "id": "wsp-2611.28833",
+          "kicker": "WSP #52 · SELF-IMPROVEMENT",
+          "title": "Self-WSP: Can Language Models Improve Themselves Through Weight-Space Programming?",
+          "meta": "Carnegie Mellon Univ. · MilkThink · 2026-11-21 공개",
+          "body": "거대 모델이 작은 모델의 weight를 고쳐 주는 기존 WSP를 넘어, Qwen3.5-0.8B가 스스로 자기 weight를 읽고 수정안을 낸 뒤 바뀐 weight로 다시 문제를 푸는 Self-WSP 가능성을 실험했어요. 놀랍게도 단 16개 parameter만 바꿔서 GSM8K 정확도가 11.8%에서 62.2%로, MATH500 정확도가 7.0%에서 32.2%로 뛰었고 여러 번의 self-editing으로 성능이 계속 오르는 사례도 나왔어요. 다만 정밀 분석해 보니 모델이 자신이 한 edit을 제대로 이해하지 못했고 random search 기반 WSP와 성능이 비슷할 때도 있어서, 진정한 recursive self-improvement(RSI)로 가려면 추가 탐구가 필요하다고 짚었어요.",
+          "url": "https://arxiv.org/abs/2611.28833"
+        },
+        {
+          "id": "wsp-2612.05434",
+          "kicker": "WSP #53 · INFRASTRUCTURE",
+          "title": "Weights2Fix: Training-free maintenance of infrastructure segmentation networks by an LLM agent that edits their weights",
+          "meta": "Univ. of Sydney · UNSW · 2026-12-03 공개",
+          "body": "토목 인프라(civil infrastructure) 점검 현장에 배포된 segmentation network가 weight 손상이나 edge device 압축, 새로운 촬영 환경 때문에 성능이 떨어져도 현장에서 retraining하기 어려운데, Weights2Fix는 LLM agent가 모든 수정 기록을 남기고 재생(replay)할 수 있는 sandbox 안에서 gradient 없이 weight를 직접 고쳐 복구해요. 5개 task, 11개 infrastructure·disaster·land-cover dataset으로 평가한 결과 손상된 network 131개 중 73%를 되살려 rule-based repair(14%)를 크게 앞섰고, 소량의 새 환경 라벨 이미지로 normalization recalibration 도구를 써 30개 중 19개 케이스에서 최고 적응 성능을 냈어요. 동일 예산의 random search보다 225건 중 181건에서 더 나았지만, 이미 건강하게 잘 학습된 network를 추가로 끌어올리는 데는 거의 효과가 없었어요.",
+          "url": "https://arxiv.org/abs/2612.05434"
+        },
+        {
+          "id": "wsp-2611.39431",
+          "kicker": "WSP #54 · AGENTIC ROBOTICS",
+          "title": "RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving",
+          "meta": "NUS · NTU 등 공동연구 · 2026-11-29 공개",
+          "body": "Coding agent가 로봇의 실행을 돕는 수준을 넘어 로봇 코드와 능력을 직접 개발·개선하는 agentic robotics 시대를 맞아, agent의 역할을 행동 지시(Actor), 개발 워크플로·리소스 구축(Infrastructure), 피드백 기반 시스템 개선·유지(Evolver) 세 가지로 나눈 taxonomy를 제안했어요. 각 역할별로 observation access, action authority, 재사용 가능한 실행 자산을 분석하면서, 개발 단계로 연산을 옮길 때 online adaptation과 preparation cost 사이의 trade-off가 어떻게 달라지는지 정리했어요. 이와 함께 로봇 실행 기록, memory reuse, 피드백 기반 소프트웨어 수정을 통합 기록하는 open research platform인 RoboAgentLab을 공개했어요.",
+          "url": "https://arxiv.org/abs/2611.39431"
+        },
+        {
+          "id": "wsp-2611.38708",
+          "kicker": "WSP #55 · VLM STEERING",
+          "title": "Projective Steering of In Situ-Identified Attention Heads Improves Directional Relation Prediction in Vision-Language Models",
+          "meta": "Ulm Univ. · 2026-11-28 공개",
+          "body": "Vision-language model(VLM)이 왼쪽·오른쪽·위·아래 같은 directional relation을 자주 헷갈리는데, 기존 probing 기반 activation steering은 상관관계만 볼 뿐 인과관계를 놓치고 모든 입력에 고정 벡터를 더해 출력을 망가뜨릴 수 있었어요. 이 논문은 activation patching과 faithfulness analysis로 directional relation 예측을 실제로 좌우하는 language model decoder 내 상위 1% attention head를 찾아낸 뒤, 각 head의 mean-centered activation을 공간 판별 방향으로 증폭하는 projective steering을 제안해요. 별도 학습 없이 InternVL3.5(+1.4%p), Ministral3(+6.5%p), Gemma3(+7.9%p)의 directional relation 정확도를 끌어올렸고 일반 VQA 성능 저하도 없었어요.",
+          "url": "https://arxiv.org/abs/2611.38708"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-13-journal",
       "label": "12/13 CMAME",
