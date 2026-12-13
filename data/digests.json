@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-13T19:08:00+09:00",
+  "updated_at": "2026-12-14T06:30:00+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-14-journal",
+      "label": "12/14 C&S",
+      "date": "2026-12-14 Monday",
+      "headline": "오늘의 저널 논문 — Computers & Structures",
+      "sub": "ELI5 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "journal-2026-12-14-cs",
+          "kicker": "COMPUTERS & STRUCTURES · VOL. 335",
+          "title": "A volume-partitioned coupled Eulerian–Lagrangian particle framework for concrete penetration",
+          "meta": "Beijing Inst. of Technology · 2026-12-12 공개",
+          "body": "탄환이 concrete에 세게 부딪히면 재료가 심하게 찌그러지고 부서져서, 일반 FEM(finite element method)처럼 격자(mesh)를 쓰는 방식은 mesh가 꼬여 계산이 망가지기 쉬워요. 이를 피하려고 입자(particle)를 쓰는 coupled Eulerian–Lagrangian 방법이 있지만, 기존에는 particle domain 크기가 고정돼 있어서 변형이 커지면 격자와 겹치는(overlap) 비율이 어긋나 정확도가 떨어졌어요. 이 논문은 변형 크기에 맞춰 particle domain 크기를 실시간으로 늘리고 줄이는 adaptive 전략과 Holmquist–Johnson–Cook 콘크리트 모델용 adaptive time-stepping을 결합한 3D framework를 제안했어요. 30 mm 탄환의 C30·C60 콘크리트 관통 실험(400–550 m/s)과 비교해 보니 penetration depth 오차가 15% 이내로 맞았고, 고정 방식보다 pressure oscillation이 줄고 균열·손상 위치도 더 또렷하게 잡혔어요.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045794926004979",
+          "span2": true
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-13-wsp",
       "label": "12/13 WSP",
