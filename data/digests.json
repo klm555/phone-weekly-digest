@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-14T19:08:00+09:00",
+  "updated_at": "2026-12-15T06:26:00+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-15-journal",
+      "label": "12/15 CMAME",
+      "date": "2026-12-15 Tuesday",
+      "headline": "Real-time parametric topology optimization via operator learning",
+      "sub": "CMAME · Vol. 465 · 1편",
+      "items": [
+        {
+          "id": "journal-cmame-S004578252600959X",
+          "kicker": "CMAME · Topology Optimization",
+          "title": "Real-time parametric topology optimization via operator learning",
+          "body": "원래 하중이나 경계 조건 같은 problem parameters가 바뀔 때마다 finite-element-based topology optimization (FEM-TO)을 매번 새로 돌려야 해서 시간이 오래 걸렸는데, 이 연구는 DeepONet 기반 neural operator로 전체 parametric family의 해법 자체를 한 번에 학습해 냅니다. 정답 데이터를 미리 잔뜩 뽑지 않고도 새로운 parameter sample을 계속 탐색하며 목적함수를 직접 줄이는 Coverage-First Parametric Objective Minimization (CFPOM) 방식을 써서, 기존 data-driven DeepONet보다 FE solve 횟수를 절반으로 줄이면서 compliance error와 실패율(1/10 수준)도 크게 낮췄어요. 3D cantilever 기준으로 오프라인 학습엔 12.59~59.29시간이 걸리지만, 일단 학습된 뒤에는 GPU에서 단 0.0012~0.0127초 만에 새 조건에 맞는 최적 형상을 바로 내놓아 기존 FEM-TO보다 4~5 orders 더 빠릅니다.",
+          "meta": "Univ. of Wisconsin–Madison · 2026-12-12 공개",
+          "url": "https://www.sciencedirect.com/science/article/pii/S004578252600959X",
+          "span2": true
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-14-wsp",
       "label": "12/14 WSP",
