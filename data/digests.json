@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-15T19:05:57+09:00",
+  "updated_at": "2026-12-16T06:27:04+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-16-journal",
+      "label": "12/16 C&S",
+      "date": "2026-12-16 Wednesday",
+      "headline": "Consistent stress recovery in beam formulations: The role of kinematic completeness and an ANCF-based investigation",
+      "sub": "C&S · Vol. 335 · 1편",
+      "items": [
+        {
+          "id": "journal-cs-S0045794926004906",
+          "kicker": "C&S · Beam Stress Recovery",
+          "title": "Consistent stress recovery in beam formulations: The role of kinematic completeness and an ANCF-based investigation",
+          "body": "보(beam) 해석에서 변위는 그럴듯하게 나오는데 von Mises stress 분포는 방향부터 틀리는 경우가 있는데, 이 논문은 그런 stress-distribution inconsistency를 kinematic completeness 관점에서 정면으로 다룹니다. ANCF beam formulation에 warping을 넣은 단면 변형 모드를 붙여 straight·pre-curved·pre-twisted 곡선 보 benchmark를 spatial stress pattern, 최대응력 위치, peak magnitude, pathwise L2 error로 채점해 보니, peak-stress 오차가 0.3~1.0%에 불과해도 critical face나 edge를 잘못 짚는 일이 생겼고 polynomial order를 올리는 것만으로는 stress pattern의 오류가 고쳐지지 않았어요. Gauss quadrature를 늘리면 peak 크기와 매끄러움은 좋아져도 kinematics에서 비롯된 오류는 그대로였고, 반대로 warping enrichment를 넣으면 reference stress 분포와 최대응력 위치를 되찾고 pathwise error도 크게 줄어서, 믿을 만한 stress recovery는 3D strain redistribution을 지배하는 단면 변형 모드를 제대로 포함하고 충분히 resolve하는가에 달려 있다는 걸 보여줍니다.",
+          "meta": "Univ. of Parma · 2026-12-15 공개",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045794926004906",
+          "span2": true
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-15-wsp",
       "label": "12/15 WSP",
