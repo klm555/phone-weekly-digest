@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-15T06:26:00+09:00",
+  "updated_at": "2026-12-15T19:05:57+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-15-wsp",
+      "label": "12/15 WSP",
+      "date": "2026-12-15 Tuesday",
+      "headline": "Weight-Space Programming 인용 논문 다이제스트 (5편)",
+      "sub": "매일 19:00 자동 업데이트 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "wsp-2611.41264",
+          "kicker": "WSP #61 · SIMULATION-BASED INFERENCE",
+          "title": "Post-training weight repair for simulation-based inference",
+          "meta": "Imperial College London · KIT · 2026-11-30 공개",
+          "body": "입자물리처럼 likelihood를 직접 계산할 수 없어 simulation-based inference(SBI)에 신경망을 쓰는 분야에서는, 아주 작은 추정 오차라도 많은 데이터를 합칠 때 best-fit 값을 크게 치우치게 만들어요. 연구팀은 weight-space programming에서 영감을 얻은 VEFR(verified evolutionary functional repair)을 통해, 이미 가진 simulation 데이터만으로 학습이 끝난 신경망의 weight를 사후 교정했어요. training loss의 gradient로 weight 수정 방향을 찾은 뒤 원본 모델과 수정 모델에 똑같은 mock dataset을 맞춰 보고 정확도가 실제로 오른 변경만 채택한 결과, CP-odd Higgs coupling을 추정하는 18개 모델 모두에서 정확도가 올라 더 적은 simulation 비용으로도 목표 정밀도에 도달할 수 있음을 보였어요.",
+          "url": "https://arxiv.org/abs/2611.41264"
+        },
+        {
+          "id": "wsp-2611.31233",
+          "kicker": "WSP #62 · DUAL-ENCODER MODALITY GAP",
+          "title": "TowerBridge: Bridging the Dual-Encoder Modality Gap via Weight-Space Programming",
+          "meta": "Virginia Tech · 2026-11-23 공개",
+          "body": "CLIP 같은 dual-encoder는 이미지와 텍스트를 두 개의 tower로 분리해 임베딩 공간에 매핑하는데, 두 모달리티가 서로 떨어져 있는 modality gap을 사후에 무작정 없애면 오히려 모든 CLIP 체크포인트의 검색 성능이 떨어졌어요. 저자들은 두 tower가 정답 쌍보다 오답(hard negatives)에 더 강하게 동의하는 방향을 찾아내는 paired statistic을 만들고, LLM agent가 역전파 없이 이 지표를 보며 closed-form weight edit을 작성하게 했더니 13개 모델 중 12개에서 output projection을 직접 고쳐 검색 성능을 높였어요. 이를 정제한 TowerBridge 공식은 25,000개 라벨 쌍으로 몇 초 만에 계산되며, 모델 구조나 추론 비용을 바꾸지 않고도 21개 CLIP 체크포인트에서 COCO retrieval을 평균 16.8 RSUM, Flickr30k를 6.6 끌어올리고 ImageNet zero-shot 하락은 0.5점 이내로 막았어요.",
+          "url": "https://arxiv.org/abs/2611.31233"
+        },
+        {
+          "id": "wsp-2612.13763",
+          "kicker": "WSP #63 · PATIENT WORLD MODELS",
+          "title": "Can AI Agents Repair Patient World Models?",
+          "meta": "Univ. of Colorado Anschutz · Johns Hopkins Univ. · 2026-11-27 공개",
+          "body": "환자 상태를 예측하는 clinical world model에서 약물 투여량 변화에 따른 오차를 AI agent가 weight-space programming으로 직접 고칠 수 있을까요? 연구팀이 모의 중환자실(ICU) 환경에서 Claude와 Codex에게 인슐린·노르에피네프린 용량을 2배·0.5배로 바꾼 경우의 예측 오류를 gradient 없이 수정하게 했더니, 질문받은 조건(인슐린 2배)에서도 23개 시도 중 단 2개만 정답의 10분의 1 오차 이내로 통과했어요. 게다가 agent에게 묻지 않은 투여 중단 조건에서는 모든 수정안이 실패했고 3배 증량 조건에서도 20개 중 19개가 미달해, 임상 모델의 weight 교정은 agent가 확인하지 않은 다른 출력과 투여 조건까지 함께 검증해야 안전하다는 점을 보여줬어요.",
+          "url": "https://arxiv.org/abs/2612.13763"
+        },
+        {
+          "id": "wsp-2611.38665",
+          "kicker": "WSP #64 · ZERO-SHOT VQA GROUNDING",
+          "title": "Grounding the Ungroundable: Answers, Masks, and Absences in Zero-Shot VQA",
+          "meta": "Islamic Univ. of Technology · Univ. of Utah · 2026-11-28 공개",
+          "body": "실제 서비스에 들어가는 vision-language 모델은 이미지 속 대상을 픽셀 단위로 정확히 짚어내는(grounding) 것만큼이나, 질문이 아예 이미지에 없는 대상을 묻는 false premise를 눈치채는 능력이 중요해요. 이 연구는 하나의 모델에 전부 의존하는 대신, Qwen3.6-27B가 답과 bounding box를 만들고 SAM3가 이를 마스크로 바꾼 뒤 답변을 못 본 Qwen3-VL-8B가 전제를 다시 검증하는 zero-shot open-weight 체인을 설계했어요. 질문의 27%가 부재 대상을 묻는 VistaQA 벤치마크에서 이 파이프라인은 54.65 GROVE 점수를 받아 기존 최고 시스템(GPT-5.4-Thinking + SAM3, 45.53)을 크게 앞섰는데, 그 격차의 대부분이 false-premise 문항(75.2 vs. 47.9)에서 나왔어요.",
+          "url": "https://arxiv.org/abs/2611.38665"
+        },
+        {
+          "id": "wsp-2611.36676",
+          "kicker": "WSP #65 · OPENWSP BENCHMARK",
+          "title": "How Much Weight Can Your LLM Bench? Benchmarking Weight-Space Programming on Open Language Models",
+          "meta": "MIT · Univ. of Zurich · ZHAW Center for AI · 2026-11-26 공개",
+          "body": "LLM은 파이썬이나 수학처럼 많이 학습한 영역은 잘 풀지만, 희귀 프로그래밍 언어나 생소한 포맷에서는 성능이 급격히 떨어져요. MIT 등 연구팀은 LLM이 360M~1.7B 크기 오픈 언어 모델의 weight를 Python 커널에서 직접 읽고 고쳐 행동을 바꾸거나 새 스킬을 주입하는 능력을 측정하는 152개 과제 벤치마크 OpenWSP를 공개했어요. 10개 프론티어·오픈 모델을 평가한 결과 0~100 향상 지수에서 최고인 GPT-6.1 Sol이 51.0점, 오픈 가중치 최고인 Qwen3.8-27B가 7.5점을 기록했으며, 특히 새로운 사실을 주입하거나 희귀 언어인 Answer Set Programming을 가르칠 때는 에이전트들이 기존 격차의 50~90% 이상을 줄이는 강력한 효과를 보였어요.",
+          "url": "https://arxiv.org/abs/2611.36676"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-15-journal",
       "label": "12/15 CMAME",
