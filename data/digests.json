@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-16T19:06:04+09:00",
+  "updated_at": "2026-12-17T06:28:16+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-17-journal",
+      "label": "12/17 CMAME",
+      "date": "2026-12-17 Thursday",
+      "headline": "다공성 매질(Porous Media) 속 균열과 유체 흐름을 동시에 푸는 Nonlocal 프레임워크",
+      "sub": "CMAME Vol. 465 · ELI5 요약 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "journal-2026-12-17-cmame",
+          "kicker": "CMAME · VOL. 465 · #119661",
+          "title": "Coupling the Theory of Porous Media with ordinary state-based peridynamics: A nonlocal framework for cracks in fluid-saturated porous media",
+          "meta": "Univ. of Stuttgart · 2026-12-15 공개",
+          "body": "흙이나 암석처럼 물이 가득 찬 porous media에 균열이 생기면, 고체 변형과 물의 압력·투수성이 서로 얽히면서 기존 연속체 방정식만으로는 crack tip을 다루기 까다로워져요. University of Stuttgart 연구팀은 다공성 매질 이론(TPM)에 미분 없이 입자 간 연결(bond)로 힘을 계산하는 ordinary state-based peridynamics(OSBPD)를 결합해, 변형·유체 흐름·균열 성장을 한 네트워크 위에서 동시에 푸는 nonlocal 프레임워크를 만들었어요. 균열로 bond가 끊어지면 그 틈으로 투수성(permeability)이 최대 787배까지 커지고 압력 침투 거리도 12mm에서 27mm로 늘어나는 현상을 자연스럽게 포착하며, Terzaghi 압밀 오차도 horizon을 좁혀 9.2%에서 2.7%까지 줄였어요.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045782526009321",
+          "span2": true
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-16-wsp",
       "label": "12/16 WSP",
