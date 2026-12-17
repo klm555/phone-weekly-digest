@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-17T06:28:16+09:00",
+  "updated_at": "2026-12-17T19:04:45+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-17-wsp",
+      "label": "12/17 WSP",
+      "date": "2026-12-17 Thursday",
+      "headline": "Weight-Space Programming 인용 논문 다이제스트 (5편)",
+      "sub": "매일 19:00 자동 업데이트 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "wsp-2611.28105",
+          "kicker": "WSP #71 · FEW-SHOT VISION ADAPTATION",
+          "title": "Gradient-Free Few-Shot Adaptation of Vision Models via Agentic Coding",
+          "meta": "LLNL · 2026-11-17 공개",
+          "body": "라벨이 몇 장뿐인 이미지로 object detector에 새 클래스를 추가할 때 흔히 쓰는 gradient fine-tuning은 학습이 불안정하기 쉬운데, Lawrence Livermore National Laboratory 연구팀은 coding agent가 역전파 없이 frozen COCO detector의 class head weight를 직접 짜 넣는 Agent edit을 제안했어요. 5-shot 설정에서 이 방식은 네 개 fine-grained 데이터셋 중 두 개에서 full-decoder fine-tuning을 각각 11.2·12.3 F1점 앞섰고 나머지에서도 대등한 성능을 냈지만, 10-shot부터는 fine-tuning이 따라잡거나 앞섰어요. 또한 새 클래스를 기존 COCO 클래스와 함께 평가하면 원래 상위 클래스의 AP가 최대 33.3점까지 떨어졌고 frozen backbone feature 위에 별도 분류기를 얹는 편이 항상 F1이 더 높아, agent식 weight 편집이 만능이라기보다 '5-shot·head 내부'라는 좁은 조건에서 유효함을 분명히 짚었어요.",
+          "url": "https://arxiv.org/abs/2611.28105"
+        },
+        {
+          "id": "wsp-2611.39858",
+          "kicker": "WSP #72 · VLM WEIGHT EDITING LIMITS",
+          "title": "Edits Without Abilities: Weight-Space Programming on a Small Vision-Language Model",
+          "meta": "Misraj AI · 2026-11-29 공개",
+          "body": "Small VLM에 아랍어·영어 손글씨, 문서 OCR, 표 추출, 시각 수학 같은 까다로운 과제를 맡겼을 때 weight-space programming이 실제로 무엇을 고치고 무엇은 못 고치는지 검증한 연구가 나왔어요. Misraj AI 연구팀의 실험에서 agent는 last-layer readout 보정, rank-1 업데이트, gated neuron 생성 같은 closed-form edit을 찾아내 비공개 테스트셋의 영어 OCR 문자 오류율을 최대 46%, 아랍어 손글씨 오류율을 20%까지 줄였어요. 하지만 이 수정들은 모델이 '어떻게 쓸지'를 다듬을 뿐, 아랍어 손글씨를 읽는 것처럼 모델 안에 아예 없는 시각적 능력(ability)까지 새로 만들어주지는 못했으며 256-token 제한 수학 과제에서는 점수용 proxy만 과적합해 테스트 성능이 오히려 떨어지는 한계도 드러냈어요.",
+          "url": "https://arxiv.org/abs/2611.39858"
+        },
+        {
+          "id": "wsp-2612.02470",
+          "kicker": "WSP #73 · BIOLOGICAL FOUNDATION MODELS",
+          "title": "Initial Controlled Studies of Weight Space Programming in Biological Foundation Models",
+          "meta": "Yale Univ. · 2026-11-09 공개",
+          "body": "유전자 발현(transcriptomics) 파운데이션 모델인 Cell2Sentence(C2S, 14M)에서 이름조차 본 적 없는 세포 유형을 weight 편집만으로 구분해 낼 수 있을까요? Yale University 연구팀은 학습에서 제외됐던 NK·B·dendritic 세포에 대해 GPT-6 Astra가 256~768개 weight만 수정하도록 해 보니, 수정 전 0이던 recall 중앙값이 3회 세션 기준 NK 0.787, B 0.336, dendritic 0.495까지 올라가는 zero-shot 유도를 확인했어요. 다만 같은 LLM이 모델 없이 단순히 적어 준 marker gene 리스트만으로 분류해도 중앙값 recall이 NK 0.967, B 0.927, dendritic 0.866으로 훨씬 높게 나와, 아직은 생물학 도메인의 weight 편집이 직관적인 규칙 기반 baseline을 넘지 못한다는 냉정한 기준점도 함께 제시했어요.",
+          "url": "https://arxiv.org/abs/2612.02470"
+        },
+        {
+          "id": "wsp-2611.27559",
+          "kicker": "WSP #74 · RFIC PASSIVE DEBUGGING",
+          "title": "Can Language Models See the Circuit in Pixelated RFIC Passives?",
+          "meta": "Princeton Univ. · 2026-11-20 공개",
+          "body": "QR코드처럼 픽셀 타일로 역설계(inverse-designed)된 초고주파 RFIC 수동 소자는 사람 설계자가 직관적으로 구조를 읽거나 고장 원인을 디버깅하기가 매우 까다로운데, Princeton University 연구팀은 도구 없이 LLM이 18×18·27×27 타일 배치도만 보고 20~100 GHz 임피던스와 손실을 예측하고 수정할 수 있는지 시험했어요. LLM이 예측한 Smith-chart 궤적은 주파수가 약 16% 낮게 이동하는 체계적 편향은 있었지만 전체 전자기(EM) 시뮬레이션 결과의 흐름을 꽤 정확히 따라갔고, multipath loop의 notch 특성도 짚어냈어요. 이어 사양을 만족하지 못하는 7개 설계를 EM 시뮬레이션 5회·타일 변경 최대 12개 이내로 디버깅하게 하자 7개 모두 성능을 개선하고 그중 5개를 규격 안으로 통과시켜, 난해한 하드웨어 역설계의 디버깅 도구로서 가능성을 보여줬어요.",
+          "url": "https://arxiv.org/abs/2611.27559"
+        },
+        {
+          "id": "wsp-2611.34711",
+          "kicker": "WSP #75 · FORMAL CERTIFICATION",
+          "title": "Spec2Weights: Certifying Networks that a Language Model Writes from a Specification",
+          "meta": "BUET · UAP · 2026-11-25 공개",
+          "body": "LLM이 자연어 명세(specification)만으로 작은 MLP·CNN·RNN·GNN의 weight를 직접 써 내려갈 때, 그 네트워크가 실제 실행되는 float32 연산에서도 모든 입력에 대해 수학적으로 정확한지 증명할 수 있을까요? BUET·UAP 연구팀은 float-safety lemma와 계층별 오차 상한, SMT·귀납법 등을 결합해 최대 $10^{16}$개 입력 영역에서도 CPU 1분 이내에 정확성을 인증(certify)하고, shortest-path 네트워크가 거리 4,096 이하에서만 정확하다는 실패 경계까지 짚어내는 Spec2Weights를 제안했어요. 이 방법으로 15개 중 12개, 그리고 새 명세 30개에 대한 Claude Opus 5.5의 첫 제출 중 25개를 임의의 합산 순서에 대해 완전 무결함으로 증명했으며, 오픈 27B 모델도 사고·코드 실행 시 25개를 통과해 방법론의 범용성도 확인했어요.",
+          "url": "https://arxiv.org/abs/2611.34711"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-17-journal",
       "label": "12/17 CMAME",
