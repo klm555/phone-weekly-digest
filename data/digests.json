@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-17T19:04:45+09:00",
+  "updated_at": "2026-12-18T06:25:13+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-18-journal",
+      "label": "12/18 C&S",
+      "date": "2026-12-18 Friday",
+      "headline": "임의 형상 평면 보(Planar Beam)의 대변형·대회전을 위한 Co-rotational 정식화: Weak-form QEM과 Isogeometric Analysis",
+      "sub": "C&S Vol. 335 · ELI5 요약 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "journal-cs-S0045794926004955",
+          "kicker": "C&S · VOL. 335 · #108591",
+          "title": "Co-rotational formulation for arbitrarily shaped planar beams using high-order elements: weak-form quadrature element method and isogeometric analysis",
+          "body": "보(beam)가 크게 휘고 돌아가는 large displacement·large rotation 해석에서, 초기 형상이 곧은 직선이 아니라 임의의 곡선(arbitrarily shaped)이면 기존 co-rotational formulation은 쓰기 까다로워요. Worcester Polytechnic Institute 연구팀은 각 미분 빔 조각에 local frame을 붙여 rigid-body translation·rotation을 따라가게 하고, auxiliary straight reference configuration을 도입해 임의 초기 형상과 현재 deformed configuration을 같은 기준으로 설명하는 co-rotational beam formulation을 만들었어요. 이 하나의 틀 안에서 weak-form quadrature element method(QEM)와 isogeometric analysis(IGA) 두 구현을 static·post-buckling·dynamic·coupled static-dynamic을 포함한 다섯 numerical example로 비교했더니, 둘 다 non-uniform cross-section과 initial curvature를 가진 보의 large deformation을 정확히 잡아냈고 additional treatment 없이 higher-order basis function만으로 locking을 완화했어요. 다만 very high-order IGA는 tangent stiffness matrix의 condition number가 커지며 error가 non-monotonic하게 나타날 수 있는 반면, weak-form QEM은 높은 polynomial order에서도 robust convergence를 보였어요.",
+          "meta": "Worcester Polytechnic Inst. · 2026-12-16 공개",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045794926004955",
+          "span2": true
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-17-wsp",
       "label": "12/17 WSP",
