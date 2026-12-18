@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-18T19:07:25+09:00",
+  "updated_at": "2026-12-19T06:25:16+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-19-journal",
+      "label": "12/19 CMAME",
+      "date": "2026-12-19 Saturday",
+      "headline": "대규모 3D 음향 해석을 위한 Time-independent Equivalent Matrix 기반 TDBEM",
+      "sub": "CMAME Vol. 465 · ELI5 요약 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "journal-cmame-S0045782526009783",
+          "kicker": "CMAME · VOL. 465 · #119708",
+          "title": "Time-independent equivalent matrix representation for time-domain boundary element analysis of large-scale 3D acoustic problems",
+          "meta": "Tsinghua Univ. · Peking Univ. · 2026-12-18 공개",
+          "body": "물속에서 소리가 퍼지고 반사되는 3D acoustic wave를 시간 순서대로 푸는 time-domain boundary element method(TDBEM)는, 기존엔 거리에 따라 소리가 늦게 도착하는 retarded time 때문에 과거 데이터와 spatial interaction을 매번 같이 저장해야 해서 계산 비용이 엄청났어요. Tsinghua Univ.와 Peking Univ. 연구팀은 소리가 전달되는 지연 시간(propagation history)에서 공간적 상호작용(spatial interaction)을 떼어내, 시간이 흘러도 그대로 재사용할 수 있는 time-independent equivalent matrix 세 개로 정리했어요. 여기에 blockwise low-rank compression(ℋ-matrix, CEM-ℋ)을 적용하니, N_s=20,480개 경계 요소를 가진 sphere 문제에서 메모리가 349.0 GB에서 1.6 GB로 줄고 계산 속도는 약 45.4배 빨라졌어요. 긴 파장을 다루는 low-frequency 문제엔 ℋ²-matrix 버전(CEM-ℋ²)으로 확장해 130만 개 요소와 100만 자유도 underwater-vehicle 모델까지 거뜬히 해석해 냈답니다.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045782526009783",
+          "span2": true
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-18-wsp",
       "label": "12/18 WSP",
