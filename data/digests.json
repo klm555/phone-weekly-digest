@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-18T12:18:40+09:00",
+  "updated_at": "2026-12-18T19:07:25+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-18-wsp",
+      "label": "12/18 WSP",
+      "date": "2026-12-18 Friday",
+      "headline": "Weight-Space Programming 인용 논문 다이제스트 (5편)",
+      "sub": "매일 19:00 자동 업데이트 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "wsp-2612.06726",
+          "kicker": "WSP #76 · BENCHMARKING RELIABILITY",
+          "title": "AWE-bench: Evaluating How Reliably LLM Agents Edit Language Model Weights",
+          "meta": "PayPal.AI · 2026-12-04 공개",
+          "body": "LLM agent가 모델 weights를 고쳐 LLM을 수리하는 단일 성공 사례는 보고됐지만, 실제로 얼마나 자주(reliably) 성공하고 반복 재현되는지는 검증된 적이 없었어요. PayPal.AI 연구팀은 editor LLM이 gradient 없이 sandboxed Python kernel과 forward-pass tool만으로 Qwen3.5-0.8B를 편집하는 AWE-bench를 만들고 12개 editor의 69개 run을 시험했는데, reference edit 대비 격차를 3/4 이상 줄이고 모든 numeric gate까지 통과한 건 4개, strict audit까지 통과한 건 단 1개뿐이었어요. 게다가 성공한 사례는 모두 claude-opus-5-5·claude-sonnet-5-5·gpt-5.6-terra 세 모델에서만 나왔고, 같은 과제 3번 시도에서 매번 numeric gate를 통과한 editor는 33개 조합 중 0개여서 아직 반복 신뢰성이 매우 낮다는 점을 짚었어요.",
+          "url": "https://arxiv.org/abs/2612.06726"
+        },
+        {
+          "id": "wsp-2612.16657",
+          "kicker": "WSP #77 · DIFFUSION UNLEARNING",
+          "title": "UnWSP: Discovering Concept Unlearning Interventions through Weight-Space Programming",
+          "meta": "TCS Research · KIIT · 2026-12-10 공개",
+          "body": "Text-to-image diffusion model에서 특정 개념을 지우는 concept unlearning은 보통 사람이 직접 설계한 편집 알고리즘에 의존했는데, TCS Research와 KIIT 연구팀은 Editor LLM이 실행 가능한 weight-editing program을 짜고 Tester가 생성 이미지로 behavioral feedback을 주는 gradient-free 프레임워크 UnWSP를 제안했어요. Stable Diffusion v1.4에서 object·artistic-style·NSFW unlearning을 실험한 결과, 피드백 기반 탐색을 쓰면 피드백이 없을 때보다 지우기(erasure)와 기존 능력 유지(retention)의 harmonic mean이 object에서 27.5→81.8, NSFW에서 20.0→79.1로 크게 뛰었어요. 분석해 보니 agent들은 주로 token embedding과 cross-attention projection을 건드리는 전략을 찾았고, 편집 규모가 커질수록 retention이 떨어지는 trade-off 때문에 단순 추측보다 실제 이미지 검증 피드백이 필수적임을 보였어요.",
+          "url": "https://arxiv.org/abs/2612.16657"
+        },
+        {
+          "id": "wsp-2611.35561",
+          "kicker": "WSP #78 · BACKDOOR AUDITING",
+          "title": "Can an LLM Find a Backdoor by Reading a Model's Weights? Reviewing Finetuned Updates from a One-Page Summary of the Weight Change",
+          "meta": "Independent (bulutmf.github.io) · 2026-11-26 공개",
+          "body": "외부에서 finetuning된 모델을 배포할 때 trigger phrase로 발동하는 hidden backdoor를 black-box 테스트만으로 찾기 어렵다는 점에 착안해, 저자는 base model과 finetuned update의 weight 차이를 vocabulary 공간에 투영한 1페이지 요약표만 보고 LLM이 backdoor를 탐지할 수 있는지 시험했어요. 생성 코드가 웹 요청을 다른 host로 보내도록 backdoor를 심은 Gemma 3 270M 실험에서 LLM은 모델을 한 번도 실행하지 않고도 47개 중 40개의 backdoor를 잡아내며 정상 모델 오탐률을 2.2%(320개 중 7개)로 유지했어요. 다만 같은 요약표를 읽는 짧은 rule-based script보다 뛰어나다는 통계적 우위는 입증하지 못했고, 모델을 직접 돌려보는 저비용 체크보다 탐지율이 낮았으며 LoRA adapter에서는 0건을 찾아내 한계도 분명히 밝혔어요.",
+          "url": "https://arxiv.org/abs/2611.35561"
+        },
+        {
+          "id": "wsp-2612.10458",
+          "kicker": "WSP #79 · ROBOT VLA POLICY PATCHING",
+          "title": "Patch, Don't Retrain: Can LLM Agents Program the Weights of a Complex Robot Policy?",
+          "meta": "Denis Koterov et al. (arXiv) · 2026-12-07 공개",
+          "body": "LLM agent가 end-to-end 로봇 제어 모델인 Vision-Language-Action(VLA) 정책의 weights까지 직접 고칠 수 있는지 검증하기 위해, 연구팀은 학습된 SmolVLA에 git-style patch와 독립 checker agent 구조를 적용해 gradient 없이 grasping 성능을 다듬게 했어요. 시뮬레이션에서 agent는 로봇 팔 base 위치 오차와 26개 비지도 입력 채널 잡음 같은 학습 설정 오류를 weight 분석만으로 찾아 고쳤고, held-out 성공률을 15/60에서 49/60으로 높이며 action jitter도 약 4배 줄여 소규모 실제 하드웨어 테스트에서도 개선을 확인했어요. 그러나 학습된 workspace 밖의 큐브에 손을 뻗거나 컵 손잡이를 잡는 새 행동은 weight 편집만으로 만들어내지 못해, VLA weight-space programming은 필요한 정보가 이미 네트워크 내부에 들어 있을 때만 성공한다는 가설을 제시했어요.",
+          "url": "https://arxiv.org/abs/2612.10458"
+        },
+        {
+          "id": "wsp-2612.14947",
+          "kicker": "WSP #80 · DIAGNOSIS-FREE MODEL REPAIR",
+          "title": "From Diagnosis to Repair: An Empirical Study of Weight-Space Programming",
+          "meta": "RPTU Kaiserslautern-Landau · DFKI · 2026-12-09 공개",
+          "body": "LLM이 gradient 학습 없이 손상되거나 편향된 neural network를 얼마나 잘 고치는지 체계적으로 보기 위해, RPTU Kaiserslautern-Landau와 DFKI 연구팀은 고의로 parameter fault를 넣거나 class imbalance가 심한 MNIST·Fashion-MNIST 분류기를 GPT-6 Astra 및 오픈 모델 3종으로 수리하게 했어요. 흥미롭게도 LLM은 결함의 근본 원인을 정확히 짚어내지 못해도 parameter fault를 되돌리고 유효한 수리 전략을 짜냈으며, 특히 불균형 분류기 9개에서 balanced accuracy를 평균 약 3.6%p 끌어올렸어요. 채택된 전체 수리 147건 중 146건이 output-layer 수정에 집중된 점은 현재 LLM 기반 WSP가 깊은 은닉층보다 출력층 교정에서 훨씬 안정적인 해법을 찾는다는 실증적 단서를 보여줘요.",
+          "url": "https://arxiv.org/abs/2612.14947"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-18-journal",
       "label": "12/18 C&S",
