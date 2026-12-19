@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-19T06:25:16+09:00",
+  "updated_at": "2026-12-19T19:06:07+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-19-wsp",
+      "label": "12/19 WSP",
+      "date": "2026-12-19 Saturday",
+      "headline": "Weight-Space Programming 인용 논문 5편 (#81~85)",
+      "sub": "WEBench 일반화 검증 · CLOVER 자기개선 · 루프 탈출 부작용 · 소아 흉부 X-ray · 카운팅 메모리",
+      "items": [
+        {
+          "id": "wsp-2026-12-19-1",
+          "kicker": "WSP CITATION · #81",
+          "title": "Generalization, Explainability and Limitation of Weight-Space Programming",
+          "meta": "Stanford Univ. · 2026-11-27 공개",
+          "body": "LLM이 신경망 가중치를 직접 다루는 weight-space programming(WSP)이 진짜 generalization인지 아니면 흔한 아키텍처에 대한 단순 familiarity인지 가려내기 위해, Stanford Univ. 팀이 210개 task로 구성된 WEBench를 만들었어요. GPT-6-Astra가 Chinese remainder theorem이나 exact-arithmetic proof 같은 수학적 원리를 활용해 1,461개 채점 인스턴스 중 83%를 통과하며 unfamiliar sine·triangle-wave 유닛까지 일반화했지만, 모든 10개 카테고리에서 실패 사례도 함께 드러났어요. 특히 real data로 학습된 가중치를 다룰 땐 검증되지 않은 가정(unchecked false assumptions)에 기대다 무너졌고, Astra 6.2와 Claude Fable 5.2 등 후속 상용 모델로 갈수록 성능이 급격히 올랐지만 여전히 오픈 웨이트 모델보다 앞서는 격차를 보였어요.",
+          "url": "https://arxiv.org/abs/2611.37841"
+        },
+        {
+          "id": "wsp-2026-12-19-2",
+          "kicker": "WSP CITATION · #82",
+          "title": "CLOVER: Verifying Recursive Self-Improvement in Open-Ended Question Answering",
+          "meta": "Ant Group · Shanghai Jiao Tong Univ. · 2026-12-14 공개",
+          "body": "정답지가 없는 open-ended QA에서는 모델이 스스로 고치는 recursive self-improvement(RSI)가 진짜 개선인지 아니면 오류만 다른 곳으로 옮긴 건지 검증하기가 까다로워요. Ant Group과 Shanghai Jiao Tong Univ. 연구팀이 제안한 CLOVER는 weight-space edit과 post-training 등을 조합해 부모 모델보다 확실히 나아진 업데이트만 가중치에 병합하는 검증 기반 순환 프레임워크예요. 의료 QA인 AuthQA에서 잘못된 권위 유도에 흔들리지 않으면서도 올바른 조언은 받아들이도록 개선해, 추가 서빙 비용 없이 단 한 번의 edit으로 +3.79점, 누적 적용 시 31.57에서 38.54까지 모든 조건의 점수를 동시에 끌어올렸어요.",
+          "url": "https://arxiv.org/abs/2612.21750"
+        },
+        {
+          "id": "wsp-2026-12-19-3",
+          "kicker": "WSP CITATION · #83",
+          "title": "Beyond Loop Escape: Recurrent Horizon Truncation and the Limits of Feature Hijacking in LLM Weight-Space Editing",
+          "meta": "ETH Zurich · 2026-12-12 공개",
+          "body": "작은 추론 모델의 가중치를 LLM 에이전트가 직접 고쳐 무한 반복 루프(repetition loop)를 끊으면 벤치마크 점수가 오르지만, ETH Zurich 연구팀은 이 수정이 실제로 무엇을 바꾸는지 사전 등록된 개입 실험으로 파헤쳤어요. 단순 탈출 편집(escape edit)은 반복을 감지하는 후기 MLP 뉴런을 무작정 덮어써서 루프는 멈추지만 정상적인 verbatim copying 능력까지 절반으로 떨어뜨리고 다른 모델로 전이도 안 됐어요. 반면 Gated DeltaNet 헤드 4개의 decay horizon을 줄이는 예방 편집(prevention edit)은 복사 능력을 해치지 않으면서 2B·4B·9B 모델의 MATH-500 점수를 약 14점 끌어올려, 같은 증상을 고쳐도 메커니즘에 따라 부작용과 전이성이 크게 갈림을 보여줬어요.",
+          "url": "https://arxiv.org/abs/2612.19633"
+        },
+        {
+          "id": "wsp-2026-12-19-4",
+          "kicker": "WSP CITATION · #84",
+          "title": "Can an LLM Write a Medical Classifier's Weights? A Controlled Test of Weight-Space Programming on Pediatric Chest X-rays",
+          "meta": "United Arab Emirates Univ. · 2026-12-03 공개",
+          "body": "규칙이 명확한 장난감 문제가 아니라 실제 소아 흉부 X-ray 폐렴 진단(pediatric chest X-rays)에서도 LLM이 CNN 가중치를 직접 짤 수 있을지, United Arab Emirates Univ. 연구팀이 통제 실험을 진행했어요. GPT-6.2 Astra와 GPT-6 Astra가 네트워크 채널 요약 리포트를 보고 짠 작은 CNN은 test AUROC 0.847~0.859를 기록해 같은 782장 이미지로 학습한 CNN(0.734)을 앞섰어요. 하지만 전체 데이터로 gradient training한 모델(0.882)이나 LLM·경사하강법 없이 고정 edge filter를 단순 조합한 기준선(0.893)은 넘지 못해, LLM의 가중치 작성이 실전 의료 영상에서도 재현 가능하지만 아직 정통 학습을 대체하진 못함을 확인했어요.",
+          "url": "https://arxiv.org/abs/2612.08165"
+        },
+        {
+          "id": "wsp-2026-12-19-5",
+          "kicker": "WSP CITATION · #85",
+          "title": "Count what repeats, spell what is rare: memories filled by counting mostly recall seen text",
+          "meta": "JPMorgan Chase & Co. · 2026-12-04 공개",
+          "body": "작은 언어 모델에 학습 중 등장한 문맥별 다음 토큰 빈도를 세어 넣는 counting memory를 붙이면 성능이 좋아지는데, JPMorgan Chase 연구팀이 이 효과가 실제로 어디서 나오는지 측정했어요. 분석해 보니 counting memory는 학습 때 그대로 본 text(seen text)의 perplexity는 39~84%나 확 낮추지만, 처음 보는 새로운 문장(new text)에서는 최대 4.4% 개선에 그쳤어요. 반대로 토큰의 철자 특징(spelling embedding)을 임베딩에 더해 주면 새 문장과 희귀 토큰에서 오히려 실질적인 성능 향상을 끌어내어, 반복 암기와 일반화 능력이 서로 다른 메모리 장치에 의해 갈린다는 점을 짚어냈어요.",
+          "url": "https://arxiv.org/abs/2612.08392"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-19-journal",
       "label": "12/19 CMAME",
