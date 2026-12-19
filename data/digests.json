@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-19T19:06:07+09:00",
+  "updated_at": "2026-12-20T06:27:00+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-20-journal",
+      "label": "12/20 C&S",
+      "date": "2026-12-20 Sunday",
+      "headline": "3D Solid와 Beam을 잇는 Transition Element로 Spurious Stress 없애기",
+      "sub": "C&S Vol. 335 · ELI5 요약 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "journal-cs-S0045794926005031",
+          "kicker": "C&S · VOL. 335 · #108599",
+          "title": "Coupling solid and beam elements: A transition element to avoid spurious stresses",
+          "meta": "RWTH Aachen Univ. · Univ. of Kassel · 2026-12-19 공개",
+          "body": "큰 구조물을 해석할 때 3D solid elements와 Timoshenko–Ehrenfest beam elements를 섞어 쓰는 mixed-dimensional modeling에서는, 두 요소의 경계면에서 실제와 다른 가짜 응력(spurious stresses)이 생기는 게 골칫거리예요. 이 논문은 beam kinematics에 일반적인 cross-sectional deformation field를 더해, 경계면의 spurious stresses를 깔끔하게 피하는 새로운 transition element를 제안해요. Linear elastic 범위 내 어떤 단면 형상이나 material distribution에도 바로 적용할 수 있고, warping function을 포함한 단면 변형도 수치적으로 알아서 풀어 줘요. 별도의 cross-sectional parameters를 미리 계산할 필요 없이 FE mesh와 material properties만 넣으면 3D solid 모델과 잘 맞는 stress state를 얻을 수 있어서 계산 효율과 정확도를 함께 챙겼어요.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045794926005031",
+          "span2": true
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-19-wsp",
       "label": "12/19 WSP",
