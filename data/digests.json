@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-20T19:03:55+09:00",
+  "updated_at": "2026-12-21T06:29:52+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-21-journal",
+      "label": "12/21 CMAME",
+      "date": "2026-12-21 Monday",
+      "headline": "손상·비선형 재료의 Wave Propagation을 빠르게 푸는 Data-Driven ROM",
+      "sub": "CMAME Vol. 466 · ELI5 요약 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "journal-cmame-S0045782526009357",
+          "kicker": "CMAME · VOL. 466 · #119664",
+          "title": "Data-driven model order reduction for wave propagation in materials with damage and nonlinearities",
+          "meta": "TU Braunschweig · Helmut-Schmidt-Univ. Hamburg · 2026-12-20 공개",
+          "body": "재료 안에 damage나 nonlinearity가 있을 때 wave propagation을 시뮬레이션하려면 자유도가 너무 커서 계산 시간이 오래 걸려요. TU Braunschweig와 Helmut-Schmidt-Univ. 연구진은 이 문제를 빠르게 풀기 위해 second-order mechanical systems에 맞춘 model order reduction(MOR) 기법들을 체계적으로 적용하고 비교했어요. 방정식과 discrete operators를 직접 쓰는 intrusive POD 기반 방식뿐만 아니라, 시뮬레이션 데이터만으로 모델을 배우는 non-intrusive 방식인 DMD 변형들과 operator inference(OpInf)까지 함께 다뤘어요. 특히 기계 시스템의 물리적 structure를 깨뜨리지 않고 그대로 보존하는 축소 모델을 학습시켜 세 가지 수치 예제에서 성능과 정확도를 검증했어요.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045782526009357",
+          "span2": true
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-20-wsp",
       "label": "12/20 WSP",
