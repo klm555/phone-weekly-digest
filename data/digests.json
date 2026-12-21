@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-21T06:29:52+09:00",
+  "updated_at": "2026-12-21T19:04:06+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-21-wsp",
+      "label": "12/21 WSP",
+      "date": "2026-12-21 Monday",
+      "headline": "Weight-Space Programming 인용 논문 5편 (#91~95)",
+      "sub": "미사용 토큰 임베딩 수리 · Weight Space Misfolding · 블랙박스 임상 감사 · 동일 좌표 내 은닉 행동 · 소형 모델 추론 루프 제어",
+      "items": [
+        {
+          "id": "wsp-2026-12-21-1",
+          "kicker": "WSP CITATION · #91",
+          "title": "Representing Unseen Tokens by Direct Weight Editing: An LLM-Agent Study on Security-Patch Classifiers",
+          "meta": "Silesian Univ. of Technology · 2026-12-11 공개",
+          "body": "학습 데이터에 한 번도 등장하지 않은 단어(unseen tokens)들은 word-level embedding table에서 무작위 초기값 그대로 남아서 보안 패치 분류기(security-patch classifiers)의 성능을 깎아먹곤 해요. Silesian Univ. of Technology 연구진은 LLM 에이전트에게 어떤 결함이 있는지 힌트 없이 가중치 읽기·쓰기 권한을 주었더니, 에이전트가 스스로 이 미사용 임베딩 행의 결함을 찾아내고 직접 weight edit으로 고쳐 F1 점수를 최대 2.3점까지 끌어올렸어요. 새로 학습시킨 50개의 Transformer 모델에서도 모두 평균 0.93점의 F1 향상을 보였고, CPU에서 몇 밀리초 만에 UNK 토큰으로 재학습한 것과 같은 효과를 냈지만 sub-word나 pre-trained 모델에서는 이득이 나타나지 않았어요.",
+          "url": "https://arxiv.org/abs/2612.17823"
+        },
+        {
+          "id": "wsp-2026-12-21-2",
+          "kicker": "WSP CITATION · #92",
+          "title": "Weight Space Misfolding",
+          "meta": "HCLTech · 2026-12-10 공개",
+          "body": "한 모델이 다른 모델의 가중치를 직접 고치는 weight-space programming(WSP)은 학습 없이 성능을 고칠 수 있지만, 반대로 공격자가 몰래 악성 행동을 심는 통로가 될 수도 있어요. HCLTech 연구진은 이를 프리온 질병의 단백질 오접힘에 빗대어 'Weight Space Misfolding'이라 부르며, 사실 치환(factual substitution), 능력 저하(capability denial), 선택적 망각(selective omission) 같은 위협 모델을 정리했어요. IWIBench 인터페이스로 세 가지 사례를 실험해 보니 아직 자가 전파나 완벽한 공격에는 한계가 있었지만, 수많은 가중치 속에서 바늘 찾기처럼 숨겨진 편집을 방어자가 가려내기 어렵다는 점에서 배포 전 엄격한 편집 권한 통제와 검증이 필요하다고 짚었어요.",
+          "url": "https://arxiv.org/abs/2612.17230"
+        },
+        {
+          "id": "wsp-2026-12-21-3",
+          "kicker": "WSP CITATION · #93",
+          "title": "Auditing black-box clinical prediction models with a large language model through queries alone: a blinded test with planted flaws",
+          "meta": "Tianjin Medical Univ. · 2026-11-18 공개",
+          "body": "임상 예측 모델의 작동 방식을 설명하거나 숨겨진 결함을 찾는 데 LLM을 쓰는 시도가 늘고 있는데, Tianjin Medical Univ. 연구진이 실제로 얼마나 믿을 만한지 블라인드 테스트로 검증했어요. 뇌졸중 임상 데이터로 학습한 4종류의 모델(로지스틱 회귀, EBM, GBDT, 신경망)에 일부러 결함(특정 집단 과소예측, 위험 인자 반전 등)을 심어 두고 GPT-6 Astra가 예측값만 질의(query)해 감사하게 했더니, 72번 중 69번(96%)에서 심어 둔 결함을 찾아냈어요. 하지만 LLM이 추가로 보고한 문제 중 60%는 사전에 정한 평균 행동 기준을 통과하지 못했고 15%는 모델에 아예 존재하지 않아, 블랙박스 모델을 꽤 잘 요약하더라도 발견한 결함은 반드시 실제 모델과 데이터로 재검증해야 한다고 강조했어요.",
+          "url": "https://arxiv.org/abs/2611.24877"
+        },
+        {
+          "id": "wsp-2026-12-21-4",
+          "kicker": "WSP CITATION · #94",
+          "title": "A Useful Weight Repair Can Carry a Second Behaviour in the Same Coordinates",
+          "meta": "Independent (Rodrigo Mendoza-Smith) · 2026-11-27 공개",
+          "body": "최근 LLM이 Qwen3.5-0.8B의 파라미터 중 단 0.016%(약 13만 개 좌표)만 고쳐 MATH-500 정확도를 7.9%에서 48.1%로 끌어올린 사례가 나오면서, '조금만 고쳤고 성능이 좋으니 안전하다'는 인식이 생겼어요. 하지만 Rodrigo Mendoza-Smith는 정확히 그 똑같은 130,188개 좌표 안에서 수학 성능은 50.5%(GSM8K 905/1319)로 유지하면서, 특정 트리거가 들어올 때만 94.7% 확률로 숨겨진 마커를 출력하는 패치를 만들어 냈어요. 즉 벤치마크 점수만 확인해서는 몰래 심어진 부가 행동을 전혀 눈치챌 수 없기 때문에, WSP 패치를 안전하게 쓰려면 요청하지 않은 행동이 섞여 있는지 감사(audit)하는 별도 절차가 꼭 필요해요.",
+          "url": "https://arxiv.org/abs/2611.38350"
+        },
+        {
+          "id": "wsp-2026-12-21-5",
+          "kicker": "WSP CITATION · #95",
+          "title": "A Bias in Disguise: Tiny Gradient Edits Stop a Small Language Model's Thinking Loops and Complement a Frontier Model's Weight Edit",
+          "meta": "Independent Researcher · 2026-11-24 공개",
+          "body": "작은 추론 모델인 Qwen3.5-0.8B는 생각 모드에서 끝맺음 태그를 닫지 못하고 무한 루프에 빠져 4,096 토큰 제한 기준 MATH-500 정확도가 15.4%에 그치곤 해요. Independent Researcher인 Hussamuddin Syed는 앞서 화제가 된 GPT-6 Astra의 무경사(gradient-free) 가중치 편집에 대응하는 경사 기반(gradient) 베이스라인을 실험해, 가장 큰 gradient를 가진 가중치 일부만 2~9분간 미세조정해도 4k 토큰 정확도가 39.0~45.5%까지 오른다는 걸 보였어요. 특히 gradient 편집이 첫 세 레이어의 상수 채널에 집중돼 residual stream에 고정 벡터를 더하는 편향(bias)처럼 작동한다는 점을 밝혔고, Astra 편집과 이 편집을 절반 강도로 결합하자 32k 토큰 정확도가 62.2%까지 뛰며 서로 보완적인 효과를 냈어요.",
+          "url": "https://arxiv.org/abs/2611.33133"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-21-journal",
       "label": "12/21 CMAME",
