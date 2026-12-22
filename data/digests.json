@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-22T12:34:35+09:00",
+  "updated_at": "2026-12-22T19:07:40+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-22-wsp",
+      "label": "12/22 WSP",
+      "date": "2026-12-22 Tuesday",
+      "headline": "Weight-Space Programming 인용 논문 5편 (#96~100)",
+      "sub": "WSP 표준 라이브러리 · 광네트워크 RL 정책 편집 · 모델 상태 측정 도구 보정 · 비주얼 토큰 압축 복구 · RTL 뉴런 프로그래밍",
+      "items": [
+        {
+          "id": "wsp-2026-12-22-1",
+          "kicker": "WSP CITATION · #96",
+          "title": "Weight-Space Programming Needs a Standard Library",
+          "meta": "Independent Research · 2026-12-14 공개",
+          "body": "Forward-pass 없이 코딩 에이전트가 weight만 보고 수정하려 할 때 자주 실패하는 이유는 unobserved activations 위에서 편집해야 하기 때문이에요. Chandrahas Aroori와 Kirah Sapong은 contrast profiling, static weight forensics, surgical steering, hardware compilation, preflight patch verification까지 5개 static-algebra family를 묶은 오픈소스 표준 라이브러리 wsp_toolkit을 MCP·CLI·Python SDK로 공개했어요. WeightBench 20개 태스크 222회 실행 결과, Claude Sonnet 5.5의 Reasoning-Loop Repair 점수가 0.110에서 0.542로 뛰었고, Claude Haiku 5.5의 Dead-Neuron Pruning은 0/3 timeout에서 3/3 solve(힌트보다 15배 빠름)로 개선됐으며, Outlier Migration 비용도 13~15배 줄어들었어요.",
+          "url": "https://arxiv.org/abs/2612.22773"
+        },
+        {
+          "id": "wsp-2026-12-22-2",
+          "kicker": "WSP CITATION · #97",
+          "title": "PolicyPolish: LLM-Guided Weight Editing of Reinforcement Learning Policies for Dynamic RMSA in Elastic Optical Networks",
+          "meta": "Institute of Science Tokyo · 2026-12-02 공개",
+          "body": "광네트워크(elastic optical networks)에서 경로와 주파수 슬롯을 실시간으로 배정하는 dynamic RMSA 문제는 보통 강화학습(RL) 정책으로 학습시키지만, 재학습(retraining) 비용이 크고 수렴이 까다로워요. Institute of Science Tokyo의 Masayuki Shimoda는 몇 번의 시뮬레이션 결과만 가이드로 삼아 LLM이 이미 학습된 Graph Transformer policy의 weights를 직접 편집하는 PolicyPolish를 제안했어요. NSFNET과 JPN48 벤치마크에서 별도 재학습 없이도 요청 차단 확률(blocking probability)을 최대 43%까지 낮추며 실전 네트워크 제어에서도 WSP의 효용을 보여 줬어요.",
+          "url": "https://arxiv.org/abs/2612.02938"
+        },
+        {
+          "id": "wsp-2026-12-22-3",
+          "kicker": "WSP CITATION · #98",
+          "title": "Known by Construction: Calibrating Model-State Instruments Against Models Whose State Was Installed, Hidden, or Never Present",
+          "meta": "Redarc Labs · Secure AI Futures Lab · 2026-12-01 공개",
+          "body": "모델의 숨은 선호도나 목표를 파악할 때 쓰는 self-report, forced choice, activation directions, hypothetical trade-offs 같은 측정 도구들은 서로 결과가 얼마나 일치하는지로만 검증돼 와서 실제 ground truth가 없다는 한계가 있었어요. Redarc Labs와 Secure AI Futures Lab 연구진은 Qwen3-4B가 특정 타일만 점수가 깎이는 작은 grid game을 풀게 하며 회피가 설치·은닉·미설치된 4종의 통제 모델(known by construction)을 만들어 각 도구를 시험했어요. 실험 결과 prompt instruction만 바꿔도 self-report는 최대 9.5 logits나 흔들렸고, activation direction과 trade-off 테스트는 정작 회피를 배우지 않은 random reward 대조군에도 똑같이 강하게 반응해 결국 '회피'가 아니라 'reward training 흔적'을 감지할 뿐이라는 점을 밝혔어요.",
+          "url": "https://arxiv.org/abs/2612.01670"
+        },
+        {
+          "id": "wsp-2026-12-22-4",
+          "kicker": "WSP CITATION · #99",
+          "title": "Can LLMs Recover Visual Evidence Lost to Token Compression?",
+          "meta": "Boston College · Texas A&M Univ.-Commerce · 2026-11-29 공개",
+          "body": "멀티모달 모델에서 visual token compression을 쓰면 작은 디테일이 사라지거나 살아남은 시각 정보도 language decoder가 활용하기 어려워져요. Boston College와 Texas A&M University-Commerce 연구진은 고정된 token budget 아래에서 편집 위치를 visual bottleneck 이전(upstream)과 이후(downstream)로 구분하고, bottleneck이 두 이미지를 구별 불가능하게 만든 뒤에는 downstream editing으로 서로 다른 답을 낼 수 없지만 upstream editing은 token count를 유지하면서도 이 equivalence relation을 바꿀 수 있다고 분석했어요. 아울러 Adaptive-VoCo 결과를 재분석해 ScienceQA-Image 영향과 가변 token budget(1~4개) 문제를 짚으며, 향후 LLM 기반 weight repair의 실제 효과를 가리기 위한 엄격한 paired held-out evaluation 및 control 프로토콜을 제안했어요.",
+          "url": "https://arxiv.org/abs/2611.40030"
+        },
+        {
+          "id": "wsp-2026-12-22-5",
+          "kicker": "WSP CITATION · #100",
+          "title": "Kolpona: An Agentic Framework with Gradient-Free Neuron Programming for RTL Generation",
+          "meta": "BUET · Univ. of Asia Pacific · 2026-11-25 공개",
+          "body": "반도체 회로 설계 코드(RTL/Verilog)용 open-weight LLM은 보통 대규모 검증 데이터셋과 GPU fine-tuning이 필요하지만, BUET와 University of Asia Pacific 연구진의 Kolpona는 gradient training 없이 단일 뉴런을 closed form으로 작성해 실패 습관을 지우는 neuron programming을 제안했어요. 연습 태스크에서 찾은 오류 패턴을 새 테스트벤치 검증을 통과할 때만 남기고, 추론 시에는 tool-using agents가 제안한 후보 중 시뮬레이션 결과만으로 최적 설계를 고르는 구조를 결합했어요. Qwen3.5-4B는 16개 뉴런 편집만으로 VerilogEval v2 pass@1이 31.7%에서 55.4%로(전체 프레임워크는 77.6%), Qwen3.8-27B는 단일 32GB GPU에서 VerilogEval v2 94.9%·RTLLM v2.1 92.0%를 기록했고, 이 RTL 편집 효과는 Python 코딩(HumanEval+ 84.8%→91.5%)에도 그대로 전이됐어요.",
+          "url": "https://arxiv.org/abs/2611.33973"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-22-jmlr-lazydino",
       "label": "12/22 JMLR",
