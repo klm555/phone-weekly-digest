@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-22T19:07:40+09:00",
+  "updated_at": "2026-12-23T06:34:00+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-23-journal",
+      "label": "12/23 CMAME",
+      "date": "2026-12-23 Wednesday",
+      "headline": "PDE 해의 모양이 확 바뀔 때 맞춤형 POD를 골라 쓰는 TEMPO",
+      "sub": "CMAME Vol. 466 · ELI5 요약 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "journal-cmame-S0045782526009837",
+          "kicker": "CMAME · VOL. 466 · #119713",
+          "title": "TEMPO: Regime-aware operator learning with locally adapted POD bases",
+          "meta": "Moscow Independent Research Institute of AI · Lomonosov Moscow State Univ. · Interdata · 2026-12-22 공개",
+          "body": "물리 방정식(parametric PDE)의 해를 빠르게 예측하는 operator learning은 보통 모든 data snapshots에 하나의 global low-rank basis(주로 POD)를 억지로 맞추는 방식을 써요. 하지만 부드러운 확산(smooth diffusive profiles)부터 뾰족한 충격파(near-discontinuous shocks)처럼 해의 모양이 완전히 다른 regimes가 섞여 있으면 한 가지 basis만으로는 정확도가 크게 떨어져요. 그래서 연구진은 offline 단계에서 expectation–maximization으로 숨어 있는 regimes를 찾아 각각 전용 local basis를 만들고, online 단계에서 gating network가 새 input을 알맞은 regime의 branch network로 보내는 two-phase framework인 TEMPO를 제안했어요. Burgers’·Coanda·Helmholtz 같은 다양한 PDE 문제에서 같은 총 mode 수(예: Burgers’ 64 total POD modes)로 비교했을 때 TEMPO가 global POD보다 더 낮은 test error(18.61% vs 19.61%)를 기록하며, 미리 저장된 basis로 microseconds 수준의 빠른 예측까지 해냈어요.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045782526009837",
+          "span2": true
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-22-wsp",
       "label": "12/22 WSP",
