@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-22T06:25:42+09:00",
+  "updated_at": "2026-12-22T12:34:35+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-22-jmlr-lazydino",
+      "label": "12/22 JMLR",
+      "date": "2026-12-22 Tuesday",
+      "headline": "비싼 PtO Map의 Bayesian Inversion을 10~100배 싸게 푸는 LazyDINO",
+      "sub": "JMLR 27(24) · 사용자 요청 추가 · ELI5 · 한·영 60:40",
+      "items": [
+        {
+          "id": "journal-jmlr-25-0858",
+          "kicker": "JMLR · 27(24):1–71 · USER PICK",
+          "title": "LazyDINO: Fast, Scalable, and Efficiently Amortized Bayesian Inversion via Structure-Exploiting and Surrogate-Driven Measure Transport",
+          "meta": "Caltech · Colorado State · MIT · Ohio State · UT Austin · 2026-02 공개",
+          "body": "고차원 nonlinear Bayesian inverse problems를 풀 때는 입력 파라미터를 관측값으로 바꾸는 parameter-to-observable(PtO) map 계산이 너무 비싸서 매번 posterior를 구하기가 힘들어요. Caltech·Colorado State·MIT·Ohio State·UT Austin 공동 연구진이 제안한 LazyDINO는 offline phase에서 PtO map과 그 Jacobian을 함께 학습해 derivative-informed neural surrogate를 만들고, online phase에서는 새로운 관측 데이터가 들어올 때마다 이 surrogate로 저차원 비선형 구조의 lazy transport map을 빠르게 학습해요. 이론적으로 derivative-based reduced basis와 Jacobian 기반 학습이 surrogate posterior 오차의 상한과 기대 오차를 최소화한다는 점도 증명했어요. 실험 결과 기존 conditional transport나 surrogate-driven 방식보다 offline 계산 비용을 10~100배 줄였고, 1,000회 미만의 PtO 평가만으로도 Laplace approximation을 꾸준히 앞질렀어요.",
+          "url": "https://www.jmlr.org/papers/v27/25-0858.html",
+          "span2": true
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-22-journal",
       "label": "12/22 C&S",
