@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-23T06:34:00+09:00",
+  "updated_at": "2026-12-23T19:07:00+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-23-wsp",
+      "label": "12/23 WSP",
+      "date": "2026-12-23 Wednesday",
+      "headline": "Weight-Space Programming 인용 논문 5편 (#101~105)",
+      "sub": "LLM weight 독해의 한계 · 새 능력 직접 작성 · cutoff 이후 표 데이터 검증 · 추론 설정 vs weight 편집 · 생물 서열 모델 감사",
+      "items": [
+        {
+          "id": "wsp-2026-12-23-1",
+          "kicker": "WSP CITATION · #101",
+          "title": "Extinguishing the Sparks of Weight-Space Programming: What Frontier LLMs Actually Do When They Read and Edit Neural Network Weights",
+          "meta": "Manipal Academy of Higher Education (MIT Manipal) · 2026-11-05 공개",
+          "body": "Laven Srivastava와 Harsh Nandwani는 GPT-6 Astra, Claude Fable 5.1, Kimi K3.1 Pro가 정말 weight만 읽고 network behavior를 이해하는지 controlled modifications로 테스트했어요. Pong 네트워크의 input layer는 그대로 두고 다른 목표로 재학습한 3개 policy를 세 모델 모두 여전히 Pong이라고 잘못 찍었고, circle 모델의 입출력 layer만 남긴 채 square·triangle을 생성하게 바꾼 모델도 똑같이 착각해 familiar weight patterns에 속는 약점을 드러냈어요. 작은 네트워크의 planted-fault repair에서도 GPT-6 Astra는 weight만 주면 12개 중 3개만 고쳤지만 64개 labelled examples를 주면 9개를 고쳐, 진짜 general understanding보다 counterfactual controls와 matched information access가 필수라는 점을 보여줬어요.",
+          "url": "https://arxiv.org/abs/2612.07194"
+        },
+        {
+          "id": "wsp-2026-12-23-2",
+          "kicker": "WSP CITATION · #102",
+          "title": "Don't Train It, Write It: An AI Agent Writes New Capabilities into Language Model Weights",
+          "meta": "EPFL · Stanford University · 2026-11-21 공개 (v2 2026-12-09)",
+          "body": "Santiago Rivadeneira Quintero 등은 backpropagation 없이도 AI agent가 기존 transformer layer 안에 gated attention heads와 MLP neurons를 직접 심어 새 algorithm을 넣을 수 있음을 입증했어요. 6자리까지만 테스트할 수 있었는데도 작성된 곱셈 module은 두 model family에서 20자리까지 exact하게 동작했고(같은 예산의 LoRA는 실패), 82개 task module을 router 뒤에서 조합한 Qwen2.5-1.5B-Instruct는 BIG-Bench Hard 점수를 20에서 83으로 끌어올리면서 기존 benchmark나 실제 대화 품질은 깨뜨리지 않았어요. 즉 weight editing이 모델 안에 이미 있던 걸 꺼내는 수준을 넘어, 읽고 검증하고 다른 모델로 옮길 수 있는 작은 program을 새로 추가하는 수단이 될 수 있다는 결과예요.",
+          "url": "https://arxiv.org/abs/2611.28483"
+        },
+        {
+          "id": "wsp-2026-12-23-3",
+          "kicker": "WSP CITATION · #103",
+          "title": "Knowledge or Memorisation? Weight-Space Programming on Post-Cutoff Tabular Data",
+          "meta": "Independent Researcher (Spain) · 2026-12-16 공개",
+          "body": "기존 tabular WSP 평가는 LLM이 이미 암기했을지 모르는 공개 benchmark를 써서 domain knowledge와 memorisation을 가르기 어려웠는데, Luis Sobrecueva Menendez는 training cutoff 이후(2026년 7~11월) 데이터로 만든 9개 binary classification 태스크를 named 버전과 익명 blind 버전으로 나눠 실험했어요. 32개 training rows만 주고 Claude Opus 5.5가 weight를 손으로 쓰게 했더니 9개 중 8개에서 named 버전 ROC AUC가 +0.046 더 높아 암기가 불가능할 때도 column 설명이 진짜 도움이 됨을 확인했고, 성능은 TabPFN v2와 비슷했어요. 다만 LLM이 직접 test rows를 예측하는 편이 +0.043 더 높고, LLM 규칙 + logistic regression 같은 더 단순한 offline 대안도 WSP와 동급이어서, 손으로 weight를 쓰는 게 탄탄하긴 해도 압도적으로 우월한 방식은 아니라고 정리해요.",
+          "url": "https://arxiv.org/abs/2612.26234"
+        },
+        {
+          "id": "wsp-2026-12-23-4",
+          "kicker": "WSP CITATION · #104",
+          "title": "How Much of a Weight-Space Edit's Gain Does an Inference Configuration Recover? A Preregistered Check on Qwen3.5-0.8B",
+          "meta": "AI for Altruism Inc · Cochran Global Solutions · 2026-12-03 공개",
+          "body": "MIT CSAIL이 GPT-6 Astra로 Qwen3.5-0.8B의 weight 131,072개를 고쳐 thinking mode MATH-500 정확도를 7.9%에서 48.1%로 올렸다고 보고했지만, 정작 기본 설정인 non-thinking mode 점수는 빠뜨렸었어요. Theodore O. Cochran이 이를 사전등록(preregistered) 비교해 보니, 수정하지 않은 모델도 model card의 non-thinking 설정만으로 43.4%가 나와 accuracy gap의 82%를 그냥 복구했고, thinking-on 편집본은 토큰을 5.9배나 더 쓰면서 7.85점 앞서는 데 그쳤어요. 결국 MATH-500에서 얻은 큰 폭의 향상은 대부분 thinking을 켠 특정 설정에서 생긴 현상이라, weight를 건드리기 전에 inference configuration부터 비교해야 한다는 날카로운 지적이에요.",
+          "url": "https://arxiv.org/abs/2612.05890"
+        },
+        {
+          "id": "wsp-2026-12-23-5",
+          "kicker": "WSP CITATION · #105",
+          "title": "Weight-Space Programming Diagnoses Hidden Shortcuts in Biological Sequence Models but Neither Rescues Pretrained Generalization nor Compiles Complex Recognition",
+          "meta": "UT MD Anderson Cancer Center · 2026-12-16 공개",
+          "body": "Ralph Zhang 등은 복잡한 생물 서열 문제인 TCR-pMHC binding prediction에서 blind weight reading, audit-guided spectral editing, hand-compiled 1D biophysical priors 세 가지 WSP 방식을 체계적으로 검증했어요. Strict-blind LLM auditor는 모델 이름이나 점수 없이도 7개 모델 전부의 핵심 failure mechanism을 검증 오차 0으로 정확히 찾아냈고, 특히 NetTCR-2.2 안에서 bit-identical 중복 fold를 포함한 쌍둥이 10쌍을 발견해 추론 비용을 절반으로 줄이는 실전 이득을 거뒀어요. 반면 저차원 spectral editing은 unseen antigen 일반화 성능을 유의미하게 올리지 못했고(all p ≥ 0.26), 1D 물리 규칙을 직접 컴파일해도 약 0.52 pAUC 천장에 갇혀, WSP는 배포 전 model auditing과 compression에는 훌륭하지만 복잡한 3D 생물 인식을 직접 해결하진 못한다고 결론 내렸어요.",
+          "url": "https://doi.org/10.64898/2026.12.10.772379"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-23-journal",
       "label": "12/23 CMAME",
