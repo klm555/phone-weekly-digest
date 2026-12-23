@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-23T19:07:00+09:00",
+  "updated_at": "2026-12-24T06:26:00+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-24-journal",
+      "label": "12/24 C&S",
+      "date": "2026-12-24 Thursday",
+      "headline": "여러 격자 재료를 이음새까지 한 번에 설계하는 열전도 토폴로지 최적화",
+      "sub": "C&S Vol. 335 · ELI5 요약 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "journal-cs-S004579492600502X",
+          "kicker": "C&S · VOL. 335 · #108598",
+          "title": "Concurrent multiscale topology optimization of heat-conduction structures with multiple designable graded lattice materials",
+          "meta": "Dalian University of Technology · 2026-12-22 공개",
+          "body": "전자기기 cooling이나 항공우주 thermal protection에 쓰이는 고성능 방열 구조는 가벼우면서도 열이 잘 흐르도록 여러 graded lattice materials를 조합하면 훨씬 유리해요. 그런데 큰 덩어리 layout, 작은 unit cell 모양, 밀도 grading, 그리고 서로 다른 격자 사이 interface connectivity까지 한꺼번에 최적화하는 건 꽤 까다로운 문제예요. 연구진은 erosion–dilation으로 기본 격자를 깎거나 키워 밀도 시리즈를 만들고, asymptotic homogenization과 B-spline surrogate로 열전도도 계산을 가속한 뒤, 경계가 고정된 connective interface를 끼워 열이 끊기지 않게(continuous heat-transfer paths) 한 번에 최적화했어요. 2D와 3D 예제에서 이 방식은 단순화한 설계보다 더 좋은 heat-conduction 성능을 보여 줬고, 앞으로는 microstructure rotation angle까지 설계 변수로 넓힐 계획이에요.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S004579492600502X",
+          "span2": true
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-23-wsp",
       "label": "12/23 WSP",
