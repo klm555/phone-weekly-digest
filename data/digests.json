@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-24T06:26:00+09:00",
+  "updated_at": "2026-12-24T19:05:00+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-24-wsp",
+      "label": "12/24 WSP",
+      "date": "2026-12-24 Thursday",
+      "headline": "Weight-Space Programming 인용 논문 5편 (#106~110)",
+      "sub": "LLM 안전성 해체·잠금 · 초기 weight 컴파일러 · 54편 scoping review · 심초음파 모델 감사 · 모델 간 선형 map 전이",
+      "items": [
+        {
+          "id": "wsp-2026-12-24-1",
+          "kicker": "WSP CITATION · #106",
+          "title": "When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space",
+          "meta": "Princeton University · 2026-12-21 공개",
+          "body": "Baiyang Dai와 Yuanda Xu는 RL로 단단하게 만든 safety barrier도 frontier model이 interactive Weight-Space Programmer로 activation을 읽고 code로 weight를 고치면 쉽게 무너진다는 걸 보였어요. Qwen3-4B-SafeRL에서 정적 baseline은 +2.1 pp 이하에 그쳤지만, 외부 editor는 서로 거의 직교(orthogonal)하는 4개 refusal subspace를 차례로 벗겨 HarmBench 점수를 +41.9±5.9 pp나 올렸고, 27B·510B급 모델(DeepSeek-V4.1-Flash)은 자기 safety까지 스스로 편집해 일반 성능(GSM8K·MMLU-Pro)은 유지한 채 92.5% HarmBench에 도달했어요. 방어 쪽에서는 전체 weight의 5%만 결정론적으로 잠그는 Lock-and-Entangle과 Lock-and-Reinforce로 4B 공격 이득의 96.4%를 막고 27B·510B의 live self-surgery를 완전히 차단(0 updates)했어요.",
+          "url": "https://arxiv.org/abs/2612.35476"
+        },
+        {
+          "id": "wsp-2026-12-24-2",
+          "kicker": "WSP CITATION · #107",
+          "title": "A Language Model Architecture Whose Initial Weights an LLM Can Write as Code",
+          "meta": "Independent Researcher (Youngseong Kim) · 2026-11-30 공개 (Preprints.org v1)",
+          "body": "LLM이 수백만 개 weight 숫자를 직접 타이핑하는 대신, Youngseong Kim은 LLM(Gemini 4 Neon)이 31.8B tokens 코퍼스 통계를 7.96 GiB frozen sparse tables로 바꾸는 compiler를 설계하게 했어요. 이 table bank가 모델 전체 용량의 97% 이상을 차지하고 gradient step 없이 완성되며, 그 위에 올린 103M-parameter Transformer만 10B tokens로 학습하면 같은 크기 baseline보다 word-level perplexity가 11% 낮아져(52.1→46.4) 약 1.5배 큰 모델 같은 효율이 나와요. 학습 후에도 외부 edit layer가 10,000건 연속 WikiBigEdit 사실을 gradient 없이 건당 12 ms에 추가하면서 99.9% 정확도(무관 질문 98.2% 보존, perplexity 변동 0.003%)를 지켜 fine-tuning·LoRA(최대 36.3% 회상, perplexity 1,000 돌파)를 크게 앞섰어요.",
+          "url": "https://doi.org/10.20944/preprints202611.3172.v1"
+        },
+        {
+          "id": "wsp-2026-12-24-3",
+          "kicker": "WSP CITATION · #108",
+          "title": "Weight-Space Programming: A Scoping Review of an Emerging Paradigm for Gradient-Free Neural Network Synthesis, Editing, and Auditing",
+          "meta": "National University of Sciences and Technology (NUST, Pakistan) · 2026-12-14 공개 (Zenodo v2.0)",
+          "body": "Shahzeb Khoso가 내놓은 두 번째 판 scoping review는 원 논문 이후 쏟아진 54편의 primary studies를 한눈에 정리해 WSP 지도를 그렸어요. 연구들을 read·write·edit taxonomy, target network 규모, feedback regime, benchmark landscape, 그리고 training-free security 축으로 분류하고, 논문별 방법·baseline·핵심 결과·한계를 structured extraction table로 비교했어요. 아직 peer review 전 초기 서베이지만, 불투명한 weight space 해석, 신뢰성(reliability), 검증(verification) 같은 미해결 과제를 짚어 이후 연구 흐름을 파악하기 좋은 출발점이에요.",
+          "url": "https://doi.org/10.5281/zenodo.25206118"
+        },
+        {
+          "id": "wsp-2026-12-24-4",
+          "kicker": "WSP CITATION · #109",
+          "title": "Understanding Echocardiography Foundation Models through Weight Space Programming",
+          "meta": "Mohamed bin Zayed University of Artificial Intelligence (MBZUAI) · 2026 (EchoAlign Research Blog)",
+          "body": "MBZUAI 연구진은 사전학습 때 암기할 수 없는 비공개 심초음파(echocardiography) foundation model 6개에 대해 Claude Opus 5.5·Fable 5.2와 GPT-6.2-astra·sol을 데이터 없이 테스트했어요. 네 모델 모두 architecture와 EchoPrime의 출발 checkpoint(MViTv2-S)는 맞혔지만 echo 데이터로 학습됐다는 사실은 전혀 못 알아봤고, fault repair에선 exact zero는 15/16 탐지하고 0.6 rescaling 배율도 rounding pattern만으로 정확히 복원했지만 지워진(erased) weight 복원은 실패했어요. 빈 네트워크에 직접 weight를 짜 넣은 view classifier(832 weights)는 0.81 AUROC, ejection fraction은 0.78 AUROC(학습된 probe 0.90~0.94)를 달성했지만 valve severity는 우연 수준(~0.50)에 머물러, weight 관찰 뒤 반드시 ablation 검증이 필요하다는 결론이에요.",
+          "url": "https://biomedia-mbzuai.github.io/EchoAlign/blog/weight-space-programming/"
+        },
+        {
+          "id": "wsp-2026-12-24-5",
+          "kicker": "WSP CITATION · #110",
+          "title": "Weightmap: Training-Free Linear Maps Between Small and Large Language Models",
+          "meta": "University of Alabama in Huntsville (UAH) / NASA ODSI · 2026-11-27 공개",
+          "body": "Nishan Pantha는 한 모델에 만든 WSP 편집을 다른 모델로 옮길 수 있는지 알아보기 위해, 135M~3B 크기 7개 open LLM 사이에 training 없는 closed-form linear map을 fitted했어요. 큰 모델 hidden state가 작은 모델 state 변동의 약 65%(R²≈0.65)를 예측하지만, 정작 똑같은 input token embedding만 줘도 그중 54~82%가 설명돼 실제 모델 간 공유되는 순수 연산 표현은 13~29% 수준이었어요. 사실(fact)과 반복 탐지기(repetition detector, 0.93 AUROC)는 일부 전이됐지만, WSP가 의존하는 compact한 1개 steering direction이나 8-neuron 편집은 옮겨지지 않았고(반복률 21%→18.5%), 574-neuron dense edit도 한 조합에서만 통제군을 이겨(22.5%→10.1%) compact weight patch의 일반화 한계를 보여줬어요.",
+          "url": "https://nishparadox.com/research/weightmap/"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-24-journal",
       "label": "12/24 C&S",
