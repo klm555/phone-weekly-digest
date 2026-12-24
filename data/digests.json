@@ -1,6 +1,23 @@
 {
-  "updated_at": "2026-12-24T19:05:00+09:00",
+  "updated_at": "2026-12-25T06:25:00+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-25-journal",
+      "label": "12/25 CMAME",
+      "date": "2026-12-25 Friday",
+      "headline": "복잡한 미분 없이 균열 모델을 푸는 하이퍼-듀얼 수(HDSDA)",
+      "sub": "CMAME Vol. 466 · ELI5 요약 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "journal-cmame-S0045782526009886",
+          "kicker": "CMAME · VOL. 466 · #119718",
+          "title": "Hyper-dual number-based evaluation of stress and tangent moduli in variationally consistent energy-split phase-field fracture models",
+          "meta": "Beijing University of Technology · Xiamen University · University of Glasgow · Bauhaus-Universität Weimar · 2026-12-24 공개",
+          "body": "콘크리트나 흙 같은 quasi-brittle materials에 crack이 어떻게 생기는지 푸는 phase-field fracture model에선, 당길 때와 누를 때가 다른 tension-compression asymmetry를 반영하려고 energy split을 쓰고 같은 에너지 함수에서 stress, tangent stiffness, driving force를 다 뽑아내는 variational consistency가 필요해요. 근데 복잡하게 쪼개진 에너지 식을 손으로 analytical differentiation 하는 건 꽤 번거로운 일이라, 연구진은 숫자에 작은 dual parts를 붙이는 hyper-dual step derivative approximation(HDSDA)으로 1차·2차 도함수를 거의 machine precision으로 깔끔하게 계산해 냈어요. 일반 finite difference처럼 step size에 흔들리거나 숫자가 상쇄되는 문제가 거의 없고, 1D tensile bar(638 vs analytical 629 Newton iterations)는 물론 soil slope와 L-shaped concrete 예제에서도 analytical 결과와 거의 똑같은 파괴 패턴을 재현했으며 mesh가 촘촘해질수록 시간 비율도 1.52배에서 1.36배로 줄었어요. Virtual direct shear test 기준 순수 속도는 여전히 analytical·symbolic이 조금 더 빠르지만, 에너지 함수를 바꿔 실험할 때마다 derivative 코드를 다시 유도하지 않고 그대로 reuse할 수 있다는 게 가장 큰 장점이에요.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045782526009886"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-24-wsp",
       "label": "12/24 WSP",
