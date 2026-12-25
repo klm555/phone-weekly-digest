@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-25T06:25:00+09:00",
+  "updated_at": "2026-12-25T19:05:00+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-25-wsp",
+      "label": "12/25 WSP",
+      "date": "2026-12-25 Friday",
+      "headline": "Weight-Space Programming 인용 논문 5편 (#111~115)",
+      "sub": "안전 모니터 probe · 심부전 임상 예측 · 알고리즘 합성 survey · 구조 경로와 이해 정의 · 0.8B reasoning loop 재현",
+      "items": [
+        {
+          "id": "wsp-2026-12-25-1",
+          "kicker": "WSP CITATION · #111",
+          "title": "Can an LLM Program a Safety Monitor? What Fifty Examples Buy, and What They Can't Tell You",
+          "meta": "Wrynx, Inc. (USA) · AAAI-27 Workshop (IntelliSym 2027) accepted · 2026-11 공개",
+          "body": "Alizishaan Khatri는 단 50개 labeled examples와 laptop CPU만으로 safety monitor를 만들 수 있는지 확인하려고, frontier LLM이 activation probe의 weights를 직접 작성하는 weight-space programming 방식을 7개 표준 few-shot learners 및 Llama-Guard-3-1B와 비교했어요. 실험 결과 LLM이 직접 쓴 probe는 평범한 logistic regression과 사실상 비슷한 수준(tie)에 머물렀는데, 오히려 진짜로 크게 도움이 된 부분은 LLM이 만들어 준 labeled synthetic data였다고 정리해요. 복잡한 weight editing 자체보다 소량 데이터 환경에서 부족한 예시를 채워 주는 역할을 제대로 구분해서 평가해야 한다는 실용적인 결론이며, 이 논문은 2027년 2월 몬트리올 AAAI-27 IntelliSym 워크숍에서 발표될 예정이에요.",
+          "url": "https://doi.org/10.2139/ssrn.7735280"
+        },
+        {
+          "id": "wsp-2026-12-25-2",
+          "kicker": "WSP CITATION · #112",
+          "title": "Closing the Loop on Automated Feature Engineering: A Heart-Failure Pilot",
+          "meta": "Nimblemind.ai · Rutgers Health / Rutgers University · IEEE BIBM 2026 accepted · 2026-11-24 공개",
+          "body": "Taimoor Awan 등 연구진은 심부전(heart-failure) 환자의 365일 내 사망 위험을 예측할 때, 기존처럼 수작업 feature만 쓰는 대신 published medical literature에서 후보 feature와 초기 model weights를 제안해 병원 데이터로 검증·채택하는 recursive self-improvement(RSI) 루프(nMAS)를 적용했어요. 10,000명 synthetic cohort, 31,427명 MIMIC-IV, 26,168명 미국 병원 데이터에서 5회 반복한 결과 holdout AUROC가 +0.008에서 +0.047까지 올랐고, 특히 외부로 환자 기록을 내보내지 않고 병원 내부에서 돌렸을 때도 0.708에서 0.755로 상승했어요. 채택된 feature들은 eGFR, natriuretic peptides, iron·liver tests처럼 실제 심장내과 의사가 쓰는 지표였고 각각 출처 문장과 cutoff가 달려 검증 가능했으며, 별도 weight-space programming 실험(저자 발표)에선 환자 데이터 학습 없이 LLM이 쓴 weights만으로 0.736 AUROC를 내고 이를 초기값으로 삼아 0.759(baseline 0.747)까지 끌어올렸어요.",
+          "url": "https://www.researchsquare.com/article/rs-11816550/v1"
+        },
+        {
+          "id": "wsp-2026-12-25-3",
+          "kicker": "WSP CITATION · #113",
+          "title": "From Model Inspection to Executable Learning Rules: A Survey of LLM-Driven Algorithm Synthesis and Validation",
+          "meta": "University of Calgary 등 · 2026-11-15 공개 (Zenodo)",
+          "body": "Ali Mohammadi Ruzbahani와 Rezvan Abouzadeh는 LLM이 학습 중인 optimizer, 연합학습 aggregation formula, 센서 anomaly detector 같은 고정 규칙을 실행 중에 들여다보고 executable program으로 교체하는 흐름을 5단계 루프(observation → reasoning → synthesis → verification → deployment)로 체계화했어요. GradReason, FedReason, PIA 세 시스템을 중심으로 ablation을 비교해 보니, 모델 내부 정보나 문서보다 값싼 empirical feedback(작은 held-out set)을 빼는 게 성능 타격이 훨씬 컸고, 에이전트가 주로 고르는 건 사전학습 컷오프 이전에 이미 알려진 기법의 조합·튜닝이었으며 한 번 좋은 update를 찾으면 추론 비용 없는 고정 규칙으로도 이득 대부분을 회수할 수 있었어요. 그래서 연구진은 static checks, dry run, fallback, held-out acceptance 같은 다층 검증과 예산 일치(budget-matched) baseline을 포함한 최소 평가 프로토콜을 제안해요.",
+          "url": "https://doi.org/10.5281/zenodo.24234920"
+        },
+        {
+          "id": "wsp-2026-12-25-4",
+          "kicker": "WSP CITATION · #114",
+          "title": "構造経路から逆算する理解の定義：知識伝達の三経路と人間・機械の共有理解",
+          "meta": "Chiba Institute of Technology · University of Tokyo · AI Alignment Network · 2026-12-05 공개 (J-STAGE / SIG-AGI-034-04)",
+          "body": "山川 宏(Hiroshi Yamakawa)는 지식이 전해지는 경로를 경험으로 weights를 바꾸는 parametric channel, 기호로 재구성하는 symbolic channel, 그리고 학습된 부분 구조를 anchor로 그대로 붙이는 structural channel(weight sharing·model merging·WSP처럼 LLM이 다른 모델 weights를 읽고 쓰는 매개형 포함) 셋으로 나눠요. 구조 경로는 재구성 단계를 건너뛰기 때문에 받는 쪽이 구조는 쓰면서도 이해하지 못하는 상태가 생기는데, 저자는 이걸 대조군 삼아 '자기 어휘(vocabulary)로 작성된 generator로 압축 설명에서 원래 구조와 반사실 변형(counterfactuals)을 다시 만들어 낼 수 있을 때'를 이해(understanding)로 정의해요. 이 정의는 재생성·반사실 응답·경계 인식 세 시험으로 검증 가능하지만, 구조 경로엔 기존 두 경로에 내장됐던 일관성 검사(consistency check)가 빠져 있어서 post-hoc reconstruction, interface check, 출처 추적(provenance tracking)을 설계로 따로 넣어야 한다고 짚어요.",
+          "url": "https://www.jstage.jst.go.jp/article/jsaisigtwo/2026/AGI-034/2026_04/_article/-char/ja"
+        },
+        {
+          "id": "wsp-2026-12-25-5",
+          "kicker": "WSP CITATION · #115",
+          "title": "Knowing Is Not Committing: Replicating MIT's weight-space edit and programming a truth-gated reflex into a 0.8B reasoning model",
+          "meta": "Independent Researcher (Dave Uhlemann) · 2026-11-08 공개 (Zenodo v0.1~v0.6)",
+          "body": "Dave Uhlemann은 MIT CSAIL의 Qwen3.5-0.8B loop-reversal edit을 독립 재현한 뒤 pre-registered 실험으로 '모델이 답을 아는 것(knowing)'과 '그 답을 내놓고 멈추는 것(committing)'을 분리해 파고들었어요. 후처리된 모델은 맞는 답을 쓰고도 계속 thinking loop를 돌지만, pre-trained Base 모델의 MLP 블록 72개 텐서를 학습 없이 그대로 옮겨 넣은 R-MLP는 자기 정답 신호에서 곧바로 thinking을 닫았고(대신 instruction following은 잃음), 이걸 2~3개 빠른 answer-mode 실행 뒤 불일치할 때만 호출하는 council 구조에 넣자 150문제에서 83 대 67, 100문제에서 59 대 49로 MIT edit을 앞섰어요. 또 8,192 토큰 마감선에서 모델 자신의 종료 준비도(readiness to close)로 모르면 'I don't know'라고 하게 하니 미공개 100문제에서 정답 수(59개)는 그대로 유지한 채 오답만 41개에서 24개로 줄었다고 보고해요.",
+          "url": "https://doi.org/10.5281/zenodo.24058693"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-25-journal",
       "label": "12/25 CMAME",
