@@ -1,6 +1,23 @@
 {
-  "updated_at": "2026-12-25T19:05:00+09:00",
+  "updated_at": "2026-12-26T06:24:56+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-26-journal",
+      "label": "12/26 C&S",
+      "date": "2026-12-26 Saturday",
+      "headline": "적층유리 PVB 필름의 점탄성 물성을 역으로 찾는 모달 프레임워크",
+      "sub": "C&S Vol. 335 · ELI5 요약 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "journal-cs-S0045794926004992",
+          "kicker": "C&S · VOL. 335 · #108595",
+          "title": "A numerical framework for inverse modal identification of PVB interlayers in laminated glass",
+          "meta": "Czech Technical University in Prague · Vrije Universiteit Brussel · 2026-12-24 공개",
+          "body": "두 장의 유리 사이에 들어가는 sticky한 PVB interlayer는 frequency에 따라 단단함이 달라져서, laminated glass beam의 진동을 측정해 물성을 역으로 찾는 inverse modal identification이 꽤 까다로워요. 연구진은 매번 복잡한 complex eigenvalue problem을 푸는 대신, 값을 조금씩 업데이트하며 훨씬 가벼운 real-valued eigenvalue analysis를 반복하는 framework를 만들어 natural frequency 오차를 1% 미만으로 줄였어요. 여기에 낮은 주파수 rheometer data와 높은 주파수 modal estimates를 two-stage로 합쳐, fractional Maxwell model로 부드럽게 이은 뒤 일반 FEM software에 바로 넣을 수 있는 equivalent Maxwell chain master curve를 만들었어요. 두 가지 PVB thickness로 검증해 보니 전체 구간을 깔끔하게 이어 주었지만, 가장 높은 frequency에서 stiffness가 뚝 떨어지는 현상은 glass–PVB interface의 shear transfer 가정 때문일 수 있어서 추가 확인이 필요하다고 해요.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045794926004992"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-25-wsp",
       "label": "12/25 WSP",
