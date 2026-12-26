@@ -1,6 +1,23 @@
 {
-  "updated_at": "2026-12-26T19:08:24+09:00",
+  "updated_at": "2026-12-27T06:28:35+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-27-journal",
+      "label": "12/27 CMAME",
+      "date": "2026-12-27 Sunday",
+      "headline": "비선형 구조 동역학을 빠르고 정확하게 푸는 하이브리드 뉴럴 오퍼레이터 적분기",
+      "sub": "CMAME Vol. 466 · ELI5 요약 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "journal-cmame-S0045782526009801",
+          "kicker": "CMAME · VOL. 466 · #119710",
+          "title": "Adaptive hybrid neural-operator–implicit solver for nonlinear stochastic structural dynamics",
+          "meta": "University of Michigan · Johns Hopkins University · 2026-12-26 공개",
+          "body": "지진이나 강풍 같은 extreme hazard 아래 큰 건물의 nonlinear structural dynamics를 여러 번 시뮬레이션하면 시간이 엄청 오래 걸리고, 기존 AI surrogate들은 학습할 때만 물리 법칙을 챙겨서 긴 시간 동안 error가 쌓이기 쉬워요. 연구진은 고전적인 implicit Newmark–β time-integration 안에 neural operator를 끼워 넣어 계산 병목인 nonlinear restoring force를 빠르게 근사하고, 오차가 커질 것 같은 순간에만 full physics-based solver로 잠깐 되돌아가는 HANOI(Hybrid Adaptive Neural-Operator–Implicit) framework를 만들었어요. steel moment-resisting frame에 stochastic seismic·wind excitations를 걸어 테스트해 보니, 한 재난으로 학습해 다른 재난에 바로 쓰는 zero-shot cross-domain 상황에서도 LSTM baseline보다 displacement error가 10배 넘게 줄었어요. 그러면서도 전체 physics-based implicit solver보다 계산 속도는 약 2~4배 빨라서, reliability와 speed 두 마리 토끼를 다 잡은 셈이에요.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045782526009801"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-26-wsp",
       "label": "12/26 WSP",
