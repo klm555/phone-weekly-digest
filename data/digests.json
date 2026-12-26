@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-26T06:24:56+09:00",
+  "updated_at": "2026-12-26T19:08:24+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-26-wsp",
+      "label": "12/26 WSP",
+      "date": "2026-12-26 Saturday",
+      "headline": "Weight-Space Programming 인용 논문 5편 (#116~120)",
+      "sub": "갈라파고스 야생동물 VLM · 허위 기권(false abstention) 제어 · 직접 편집 실무 가이드 · 역전파 압축 meta-model · 해석·개입 개념 프레임워크",
+      "items": [
+        {
+          "id": "wsp-2026-12-26-1",
+          "kicker": "WSP CITATION · #116",
+          "title": "Can weight-space programming surface the domain expertise hidden in a small vision-language model? Evidence from camera traps and Galápagos species",
+          "meta": "Independent Researcher (Andrew Hill) · 2026-11 공개",
+          "body": "Andrew Hill은 작은 vision-language model인 LLaVA-OneVision Qwen2-0.5B 안에 이미 들어 있는 시각 지식을 gradient training 없이 끌어내려고, frontier LLM(Claude Fable·Opus·GPT-6 Astra Pro·Codex)이 projector에 name hint를 넣고 output token rows를 고치는 직접 weight edits를 적용했어요. 45대 카메라 트랩 1,611장에서 balanced accuracy가 64.09%에서 81.76%로 올라 BioCLIP 2(84.07%)와 오차 범위 내 동률을 이뤘고, SpeciesNet에 라벨조차 없는 갈라파고스 조류 구분에선 70.83%→98.33%(SpeciesNet 3.33%), 육상·바다 이구아나 대 외래 녹색 이구아나는 50.00%→81.22%·80.37%(SpeciesNet 12.44%), 침입 쥐 탐지율도 2.96%→81.23%로 뛰었어요. 다만 한 모델로 일반 카메라와 섬 종을 동시에 맡길 땐 LoRA fine-tune(약 3시간)이 direct combined edit(약 1시간)보다 섬 과제 전반에서 앞섰다고 정리해요.",
+          "url": "https://andrewxhill.com/frontier-model-weight-edits/"
+        },
+        {
+          "id": "wsp-2026-12-26-2",
+          "kicker": "WSP CITATION · #117",
+          "title": "Evaluating Agent-Proposed Weight Edits for False Abstention: A Controlled Case Study in Qwen2.5-3B-Instruct",
+          "meta": "UC Berkeley (College of Computing, Data Science, and Society) · 2026-11-08 공개",
+          "body": "Qamil Mirza는 문맥에 정답이 있는데도 모델이 'unknown'이라고 답하는 false abstention(Qwen2.5-3B-Instruct 실패 261건 중 232건은 자기 메모에 정답을 쓰고도 기권!)을 고치려고, Claude Opus 5.5 에이전트가 제안한 weight edits 3건을 사전 지정(pre-specified)·봉인된 holdout 확인 절차로 엄격히 평가했어요. 최종 layer-35 attention output projection에 대한 rank-1 edit은 utility를 +0.117(95% CI 0.096~0.138) 끌어올리며 false abstention의 82%를 복구했고, 근거 없는 답변 증가는 3.5%→4.2%(기존 정답 손상 3%)에 그쳐 단순 대안 5종 중 3종을 유의하게 앞섰어요. 다만 logit bias 대비 우위는 확정되지 않았고, layer-33 두 head에 대한 에이전트의 인과 설명도 검증되지 않았으며 자연 질문 일반화에는 한계가 있었다고 솔직히 짚어요.",
+          "url": "https://qamil-mirza.com/documents/Agent_Proposed_Weight_Edits_Technical_Report.pdf"
+        },
+        {
+          "id": "wsp-2026-12-26-3",
+          "kicker": "WSP CITATION · #118",
+          "title": "Direct Weight Editing of LLMs and VLMs: A Practitioner Guide to Training-Free Model Modification",
+          "meta": "Megrez Plus (Practical Guides to Generative AI) · 2026-11 공개",
+          "body": "이 실무 핸드북은 학습 루프 없이 모델 weights를 직접 바꾸는 다섯 가지 방법론—locate-then-edit(ROME·MEMIT·AlphaEdit), learned/memory editors(MEND·SERAC·WISE), model merging과 task vectors(TIES·DARE), direction/contrast edits(refusal ablation), 그리고 LLM-written weights(Weight-Space Programming)—을 한 프레임으로 정리해 VLM까지 확장해요. 각 장마다 1B~8B 오픈 모델 기준 수학적 원리, 실행 가능한 walkthrough, 실패 패턴과 진단 지표를 함께 담았고, VLM에선 vision encoder·connector·backbone 중 어디가 문제의 원인인지 찾는 localization이 가장 큰 난제라고 설명해요. efficacy·locality·portability·fluency·sequential stability 등 공통 평가 프로토콜과 9단계 editing playbook, 체크포인트 release practice까지 제공해 GPU 1~2장 환경 실무자에게 바로 쓸 수 있는 기준서가 돼요.",
+          "url": "https://www.megrez.plus/reports/files/Direct%20Weight%20Editing%20of%20LLMs%20and%20VLMs.pdf"
+        },
+        {
+          "id": "wsp-2026-12-26-4",
+          "kicker": "WSP CITATION · #119",
+          "title": "Can we compress backpropagation into a model?",
+          "meta": "Roi Cohen · Ben Shapira (ex-IBM Research / Tel Aviv University) · 2026-11-16 공개",
+          "body": "Roi Cohen과 Ben Shapira는 프론티어 LLM이 매번 weight를 읽어 고치는 대신, task description 한 문단만 읽고 곧바로 base model(Qwen3.5-2B)의 weight update를 몇 초 만에 써 주는 전용 meta-model을 학습해 '역전파를 모델 안에 압축할 수 있는지' 실험했어요. 75개 공개 벤치마크에서 한 문단 설명만으로 base model 점수를 59개 올리고 8개만 낮췄는데, ComVE는 50.0%→91.1%, 3-object logical deduction은 46.4%→82.0%, GSM8K(최종 숫자 기준)는 5.7%→18.6%로 최대 1,400행 학습 LoRA(12.7%)보다 앞섰어요. 똑같은 16개 labeled examples를 줬을 때도 실제 학습한 LoRA를 24승 14패로 이겼으며, 데이터 64개에선 따라잡히고 100개에선 LoRA가 앞서지만 gradient step 없는 초고속 적응 가능성을 강하게 보여 줘요.",
+          "url": "https://roicohen.org/blog/compress-backpropagation/"
+        },
+        {
+          "id": "wsp-2026-12-26-5",
+          "kicker": "WSP CITATION · #120",
+          "title": "Opening the Weights: When AI Models Become Objects of Interpretation and Intervention",
+          "meta": "Facundo Barrera (Working paper v0.1, Zenodo) · 2026-11-04 공개",
+          "body": "Facundo Barrera는 MIT CSAIL의 11월 2일 리포트 직후 나온 개념 워킹 페이퍼(새 실험 없음)에서, 학습된 모델 weights가 '읽을 수 있고 고칠 수 있는 객체'가 될 때 생기는 가능성과 위험을 차분히 구분해요. 특히 가중치에서 과거를 추정하는 주장을 task inference, distribution inference, dataset membership, example reconstruction, provenance attribution 다섯 단계로 쪼개, 앞 단계 성공이 곧 특정 학습 데이터 증명이나 법적 출처 입증으로 이어지진 않는다고 선을 그어요. 또한 loop 수리·사실 수정·안전성 개입 각각의 목적과 부작용이 다른 만큼, 개입 결과의 재현 가능한 기록·예상치 못한 하위 변화 테스트·누가 어떤 권한으로 weight를 바꿀 수 있는지까지 포함한 평가 프레임워크를 제안해요.",
+          "url": "https://doi.org/10.5281/zenodo.23964234"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-26-journal",
       "label": "12/26 C&S",
