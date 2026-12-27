@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-27T06:28:35+09:00",
+  "updated_at": "2026-12-27T19:07:22+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-27-wsp",
+      "label": "12/27 WSP",
+      "date": "2026-12-27 Sunday",
+      "headline": "Weight-Space Programming 인용 논문 5편 (#121~125)",
+      "sub": "언러닝 개입 강도 · 방어 우회 백도어 공방 · 지식 편집 전략 · 사고 모드 전환(SAND) · 뇌우 예측 교훈",
+      "items": [
+        {
+          "id": "wsp-2026-12-27-1",
+          "kicker": "WSP CITATION · #121",
+          "title": "Which Weights Should Change, and by How Much? Machine Unlearning with Language Agents",
+          "meta": "University of Naples Federico II · 2026-12-22 공개",
+          "body": "어느 weight를 고칠지 찾는 것과, 그 개입의 strength를 얼마나 조절할지는 전혀 다른 난제인지 살펴본 machine unlearning 실험이에요. 연구진은 손글씨 숫자 3에 붙은 특정 패턴을 8로 오분류하게 학습된 작은 MNIST classifier 6개에서, 4개 open-weight LLM 에이전트에게 오라벨 데이터의 전부 또는 절반의 영향만 지워 보라고 했어요. 네 에이전트 모두 패턴 신호를 나르는 연결은 스스로 찾아냈지만, 재학습 기준에 가까워진 비율은 전체 제거에선 47건 중 46건인데 절반만 지우는 partial removal에선 47건 중 14건에 그쳤고, validation accuracy가 오른다고 오히려 더 나은 중간 수정안을 버리는 일도 있었어요. 남은 라벨로 strength를 calibration하면 6개 네트워크 모두 전체 일치도는 올라갔지만, 남은 데이터와 제외한 데이터의 예측 차이는 거의 되살리지 못했다고 정리해요.",
+          "url": "https://arxiv.org/abs/2612.37502"
+        },
+        {
+          "id": "wsp-2026-12-27-2",
+          "kicker": "WSP CITATION · #122",
+          "title": "Defeating the Backdoor-Defense Playbook: Can an LLM Weave an Unremovable Weight-Space Backdoor?",
+          "meta": "Binghamton University (SUNY) · 2026-12-22 공개",
+          "body": "WSP로 모델에 백도어를 심을 수 있다는 건 알려져 있지만, 실제 post-hoc defense 앞에서도 버티는지는 불분명했어요. 연구진은 LLM 공격자와 방어자(기존 방어 기법 또는 가중치를 감사하는 두 번째 LLM)를 맞붙이는 WEAVER 대결을 설계했는데, 방어를 고려하지 않은 defense-unaware 백도어는 clean accuracy 손실 없이 쉽게 지워졌어요. 하지만 방어 기법의 판단 기준을 미리 추론하는 defense-aware 공격자는 기존 방어 playbook을 그대로 통과했고, 반대로 weights를 추론해 감사하는 LLM auditor는 이런 적응형 백도어도 걷어낼 수 있었어요. 다만 이 방어 우위는 현재 frontier 성능선에서만 유지되고, 공격자가 편집이 아니라 학습으로 백도어를 심으면 사라진다는 점이 경고예요.",
+          "url": "https://arxiv.org/abs/2612.37432"
+        },
+        {
+          "id": "wsp-2026-12-27-3",
+          "kicker": "WSP CITATION · #123",
+          "title": "Weight-Space Programming as Knowledge Editing: An Exploratory Study of Agent Strategies",
+          "meta": "Heidelberg University · 2026-12-22 공개",
+          "body": "gradient-free 샌드박스에서 LLM 에이전트들이 knowledge editing 과제를 맡았을 때 실제로 어떤 전략을 쓰는지 Pythia-14M의 next-token prediction 수정과 GPT-2 XL의 counterfactual fact 삽입으로 파헤친 연구예요. 에이전트들은 weights를 읽고 새 구조를 유도할 수 있다고 주장하지만, 실제로는 모델 내부를 측정해 새 해법을 만들기보다 자기 parametric knowledge에 외워 둔 기존 editing method로 되돌아가는 경향이 강했어요. 그래도 에이전트들이 내놓은 가장 참신한 구성들을 일반화된 editing method로 정리해 보니, ROME 수준의 efficacy를 유지하면서도 부수적인 collateral change를 줄이는 성과를 냈다고 해요. 반면 더 특이한 메커니즘들은 다른 설정으로 일부만 옮겨졌다는 한계도 함께 보고해요.",
+          "url": "https://arxiv.org/abs/2612.36214"
+        },
+        {
+          "id": "wsp-2026-12-27-4",
+          "kicker": "WSP CITATION · #124",
+          "title": "Weight-Space Programming Doesn't Replace Thinking, But It Can Decide When to Think: Steerable Activation Nudge Decoding",
+          "meta": "Leidos (John T. Halloran) · 2026-12-21 공개",
+          "body": "hybrid reasoning model에서 WSP만으로 '사고(thinking) 모드'의 정확도를 가벼운 non-thinking 모드에 이식할 수 있는지 42가지 steering vector·weight edit 설정을 시험해 봤지만, 둘 사이의 격차는 메워지지 않았어요(Qwen3-1.7B GSM8K 기준 최선 +2점 vs reasoning +8점). 그래서 저자는 사고를 대체하는 대신 언제 생각할지 고르는 training-free 기법 SAND(Steerable Activation Nudge Decoding)를 제안했는데, non-thinking 초안 하나와 thinking nudge를 준 초안 하나를 뽑아 둘이 다를 때만 긴 reasoning을 켜는 방식이에요. 3개 모델·2개 벤치마크(GSM8K·MATH-500)에서 모드 간 격차의 87~104%를 메우면서도 토큰은 최대 41% 덜 썼어요. Apple silicon용 QuickSAND로 구현하면 reasoning보다 1.4~2.9배 빨라져서, 긴 추론 비용을 똑똑하게 줄이는 실용적인 해법이에요.",
+          "url": "https://arxiv.org/abs/2612.35187"
+        },
+        {
+          "id": "wsp-2026-12-27-5",
+          "kicker": "WSP CITATION · #125",
+          "title": "Can LLM Agents Add Forecast Skill by Editing Network Weights? Lessons from a Thunderstorm-Nowcasting Experiment",
+          "meta": "German Aerospace Center (DLR) · 2026-12-21 공개",
+          "body": "3시간 앞 번개를 예측하는 기존 CNN nowcasting 모델을 대상으로, 세 개 벤더의 LLM 에이전트가 수치 최적화 없이 weight edit만으로 예측력을 높일 수 있는지 사전 고정 프로토콜로 검증한 실험이에요. 세 에이전트 모두 학습 데이터에서 번개 사례가 과대 대표된다는 흔한 편향을 짚어냈고, 그중 둘은 기존 폭풍에서 먼 곳에 번개를 과다 예측한다고 추론해 보정 회로를 네트워크에 직접 심었어요. 골라낸 edit은 원본 모델보다는 분명히 나아졌지만, 독립된 새 계절 데이터에선 단순한 two-parameter recalibration을 넘어서지 못했어요(개발 계절의 held-out 날짜에선 우세). 결국 알려진 편향 보정은 기존 post-processing과 꼭 비교해야 하고, 여러 독립 계절에 걸쳐 검증해야 진짜 개선인지 가릴 수 있다는 세 가지 교훈을 남겨요.",
+          "url": "https://arxiv.org/abs/2612.35333"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-27-journal",
       "label": "12/27 CMAME",
