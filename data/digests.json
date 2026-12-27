@@ -1,6 +1,23 @@
 {
-  "updated_at": "2026-12-27T19:07:22+09:00",
+  "updated_at": "2026-12-28T06:29:31+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-28-journal",
+      "label": "12/28 C&S",
+      "date": "2026-12-28 Monday",
+      "headline": "노이즈가 심한 역문제에서도 버티는 3제곱 손실 정규화 PINN (L3ARN-PINN)",
+      "sub": "C&S Vol. 335 · ELI5 요약 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "journal-cs-S0045794926005043",
+          "kicker": "C&S · VOL. 335 · #108600",
+          "title": "A noise-aware normalized physics-informed neural network with cubic data-driven loss for robust inverse structural problems",
+          "meta": "VinUniversity · Vietnamese-German Univ. · Sejong Univ. · UT Dallas · 2026-12-26 공개",
+          "body": "구조물의 숨은 물성을 찾아내는 inverse structural problems에서 Physics-informed neural network(PINN)는 유망하지만, measurement noise가 물리 법칙과 충돌하면 예측 정확도가 확 떨어지는 약점이 있어요. 기존 normalization 기법도 noise가 심한 실제 데이터 앞에서는 scaling factor가 흔들리면서 여전히 취약한 편이었죠. 연구진은 이를 풀기 위해 median 기반 adaptive normalization과 ℒ3-norm의 cubic data-driven loss를 합친 L3ARN-PINN을 제안해서, noise가 scaling에 주는 영향을 줄이고 긴 학습 중 overfitting도 함께 눌렀어요. material parameter identification과 source-term recovery 벤치마크에서 다양한 noise 수준과 관측 밀도로 시험해 보니, 기존 최강자였던 nrPINN보다 displacement reconstruction과 물리량 복원 성능이 꾸준히 앞섰다고 해요.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045794926005043"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-27-wsp",
       "label": "12/27 WSP",
