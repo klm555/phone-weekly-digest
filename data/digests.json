@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-28T06:29:31+09:00",
+  "updated_at": "2026-12-28T19:12:11+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-28-wsp",
+      "label": "12/28 WSP",
+      "date": "2026-12-28 Monday",
+      "headline": "Weight-Space Programming 인용 논문 5편 (#126~130)",
+      "sub": "감사 가능한 LLM 수리(ModelRx) · LoRA 드리프트 보정(CCF) · 층별 프루닝 · 로봇 자가개선(ManiCycle) · 제로샷 손조작(WISP)",
+      "items": [
+        {
+          "id": "wsp-2026-12-28-1",
+          "kicker": "WSP CITATION · #126",
+          "title": "ModelRx: A Structured and Auditable Weight-Space Programming Framework for LLM Repair",
+          "meta": "Shanghai Jiao Tong University · MemTensor · 2026-12-20 공개",
+          "body": "기존 WSP 에이전트 workflow는 즉흥적 탐색에 기대다 보니 큰 모델에서 안정성이 떨어지고, 모니터링하지 않은 능력에서 숨은 regression이 생길 위험이 있었어요. ModelRx는 이를 해결하려 3단계 structured, auditable 파이프라인을 세웠는데, 먼저 non-weight control로 풀리는지·failure와 healthy state가 갈라지는지 pre-edit check를 한 뒤, 각 수정을 실패 상태에서만 켜지는 self-gated MLP neuron으로 컴파일해 최대 31B standalone weights에 합쳐요. 0.8B~31B dense 모델 11개(3개 패밀리)에서 13개 체크포인트가 전체 weight의 0.0025% 이하(2~13개 neuron)만으로 2~4개 버그를 고쳤고, code-enforced acceptance gate는 모두 통과했으며 외부 32k IMO-AnswerBench도 +10.1~+18.5 pp 끌어올렸어요. Qwen3.5-2B와 Ministral-3-8B 4개 벤치마크에서는 목표와 능력 기준을 모두 지킨 유일한 weight-edit/LoRA 기법이었고, hook 기반 CAST보다 추론이 +4.3~+9.8 pp 앞서면서도 native CUDA graphs로 1.28~2.65배 빨랐어요.",
+          "url": "https://arxiv.org/abs/2612.32829"
+        },
+        {
+          "id": "wsp-2026-12-28-2",
+          "kicker": "WSP CITATION · #127",
+          "title": "From Weight-Space Surgery to Contrastive Filtering: Post-Hoc Repair of LoRA Fine-Tuning Drift",
+          "meta": "ETH Zurich · 2026-12-19 공개 (v2: 2026-12-22)",
+          "body": "LoRA fine-tuning은 새 도메인 적응엔 빠르지만 일반 추론·안전 정렬을 망가뜨리기 쉬운데, 연구진이 4B~27B LLM의 programmatic CAD 생성에 자율 weight-editing 에이전트를 투입해 보니 새 CAD 스킬을 맨땅에서 만들진 못해도 심각한 fine-tuning drift는 일반 텍스트 KL drift를 최대 94% 줄이며 말끔히 고쳤어요. 독립 실행들을 감사해 보니 에이전트들이 LoRA 입력 행렬 위의 같은 closed-form operator로 수렴했는데, 연구진은 이를 Contrastive Covariance Filtering(CCF)으로 정리해 단 한 번의 forward pass로 얻은 domain/general activation covariance만으로 GPU 1장, 몇 분 안에 재학습 없이 필터를 계산하게 했어요. WiSE-FT와 비교하면 CAD에서 더 높은 정확도로 KL을 최대 17.9배 낮추고, Llama-3.2-1B MetaMathQA에선 WikiText-2 forgetting을 93% 줄였어요. 안전 영역(Qwen3.5-4B Dolly-15k)에서도 HEx-PHI alignment를 46.7%에서 95.3%로 복원하며 Safe LoRA와 학습 중 subspace 기준선들을 모두 앞섰어요.",
+          "url": "https://arxiv.org/abs/2612.31817"
+        },
+        {
+          "id": "wsp-2026-12-28-3",
+          "kicker": "WSP CITATION · #128",
+          "title": "Weight-Space Model Pruning",
+          "meta": "Bioscope AI · 2026-12-19 공개",
+          "body": "재학습 없는 기존 pruning은 개별 weight만 0으로 만드는 unstructured 방식은 행렬 크기가 그대로라 일반 하드웨어에서 안 빨라지고, 채널·헤드를 통째로 자르는 structured 방식은 모든 layer에 같은 비율을 적용해 1%만 넘게 잘라도 정확도가 무너지는 딜레마가 있었어요. 이 논문은 각 layer를 개별 문제로 푸는 weight-space pruning을 제안해서, LLM 에이전트가 모델 코드·weight·activation을 읽고 어떤 layer에 low-rank factorization, 거의 안 켜지는 채널 제거, 남은 weight의 least-squares refit 같은 closed-form edit을 걸지 gradient 없이 직접 결정해요. speech·vision·language 세 모달리티에서 두 공급사의 LLM 에이전트 6종으로 시험하고, 제한된 dev set 확인 뒤 에이전트가 전혀 못 본 sealed test set으로 최종 채점했어요. 그 결과 모든 모달리티와 에이전트에서 기존 training-free 방식이 못 줄이거나 실패한 compute를 실제로 아끼며 더 나은 성능을 보였어요.",
+          "url": "https://arxiv.org/abs/2612.32566"
+        },
+        {
+          "id": "wsp-2026-12-28-4",
+          "kicker": "WSP CITATION · #129",
+          "title": "ManiCycle: Closing the Loop on Policy Self-Improvement with Weight Editing",
+          "meta": "Tsinghua University · 2026-12-18 공개",
+          "body": "로봇 manipulation 정책을 키우려면 시연 수집·환경 리셋·실패 진단에 사람이 계속 붙어야 하는데, ManiCycle은 초기 세팅만 해 두면 coding agent가 task·reset 프로그램을 짜고 검증된 demonstration을 모아 visuomotor policy를 학습한 뒤 자율로 개선 사이클을 돌려요. 핵심은 rollout 증거를 보고 표적 demonstration fine-tuning과 direct weight editing 중 알맞은 쪽을 골라 closed-loop trial로 검증하는 거예요. LIBERO 17개 태스크의 held-out 시작 조건에서 성공률이 초기 ACT(R1) 64.52%에서 1회 업데이트(R2) 79.57%, 2회(R3) 84.68%로 뛰어 random-start ACT(74.19%)를 크게 앞섰어요. 실제 로봇 하드웨어에서도 weight editing만으로 컵 건네기(cup handover)는 15.4%→76.9%, 그릇 놓기는 69.2%→84.6%로 올랐고, 동전 넣기(coin insertion)는 시연 40개 기준 53.8%→92.3%, 60개 기준 92.3%→100%를 달성했어요.",
+          "url": "https://arxiv.org/abs/2612.30834"
+        },
+        {
+          "id": "wsp-2026-12-28-5",
+          "kicker": "WSP CITATION · #130",
+          "title": "WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming",
+          "meta": "University of Michigan · Samsung Research America · 2026-12-17 공개",
+          "body": "매 제어 스텝마다 무거운 VLM을 부르지 않고도 VLM의 작업 지식을 dexterous hand 제어에 쓸 수 있을까요? WISP(Weight-space Iterative Synthesis of Policies)는 VLM이 작은 신경망을 설계하고 weight를 맨땅에서 직접 써 준 뒤, rollout 중엔 그 작은 네트워크가 관절·촉각 피드백으로 손을 제어하고 rollout 사이마다 VLM이 카메라 이미지와 센서 기록을 보고 gradient·시연·보상·성공 라벨 없이 weight를 고치는 방식이에요. 시뮬레이션 3개 태스크에선 태스크당 최대 32번의 rollout만으로 수만 번이 드는 PPO 대비 2.5 percentage point 이내의 성공률을 냈어요. 실제 하드웨어에서도 6개 태스크를 2~13 rollout(3.3~20분) 만에 개발했고, 그중 3개 정책은 평가 30회를 전승(30/30)했다고 해요.",
+          "url": "https://arxiv.org/abs/2612.29333"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-28-journal",
       "label": "12/28 C&S",
