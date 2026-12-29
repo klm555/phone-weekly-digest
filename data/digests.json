@@ -1,6 +1,23 @@
 {
-  "updated_at": "2026-12-29T19:11:04+09:00",
+  "updated_at": "2026-12-30T06:29:33+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-30-journal",
+      "label": "12/30 C&S",
+      "date": "2026-12-30 Wednesday",
+      "headline": "움직이는 경계 문제를 정교하게 푸는 reference-domain null space PIELM",
+      "sub": "C&S Vol. 335 · ELI5 요약 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "journal-cs-S0045794926005109",
+          "kicker": "C&S · VOL. 335 · #108606",
+          "title": "Free and evolving boundary problems using null space projected physics-informed extreme learning machines via reference-domain transformation",
+          "meta": "Indian Institute of Technology Madras · 2026-12-28 공개",
+          "body": "움직이거나 모양을 모르는 경계(free and evolving boundary)가 있는 물리 문제는 풀기가 정말 까다로운데, 이 논문은 울퉁불퉁하게 변하는 영역을 반듯하고 고정된 reference domain으로 옮겨 놓은 뒤 한 번 정해 둔 점(fixed collocation points)에서만 계산하게 만들었어요. 그리고 물리장(physical field)과 경계 모양(boundary parametrization)을 각각 별도의 physics-informed extreme learning machine(PIELM)으로 표현하되, 경계 조건이나 초기 조건을 감점(penalty weight)으로 대충 맞추는 대신 null space projection을 써서 정확하게(exact enforcement) 묶어 버렸어요. 기준 도메인에서 제약 위치가 바뀌지 않으니까 null space basis를 딱 한 번만 계산해 계속 재사용할 수 있고, 물리장 계수들은 안쪽에서 간단한 least-squares로 먼저 소거해 버려 결국 작은 경계 변수들만 nonlinear optimization으로 풀면 돼요. 1D·2D 벤치마크에서 해 보니 기존 PINNs보다 오차가 몇 자릿수(several orders of magnitude)나 크게 줄어든 아주 정확한 결과를 보여 줬어요.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045794926005109"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-29-wsp",
       "label": "12/29 WSP",
