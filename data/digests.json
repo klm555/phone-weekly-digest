@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-30T06:29:33+09:00",
+  "updated_at": "2026-12-30T19:03:51+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-30-wsp",
+      "label": "12/30 WSP",
+      "date": "2026-12-30 Wednesday",
+      "headline": "Weight-Space Programming 인용 논문 5편 (#136~140)",
+      "sub": "Looped WSP 100K 미로 · 서울대 WSP4VLA · 로봇 정책 작성 NetScribe · Claude Mythos 열 서러깃 · J-Lens 데이터 선별",
+      "items": [
+        {
+          "id": "wsp-2026-12-30-1",
+          "kicker": "WSP CITATION · #136",
+          "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+          "meta": "MBZUAI (Abu Dhabi) · 2026-12-24 공개",
+          "body": "LLM은 알고리즘을 글로 설명하는 건 잘해도 직접 긴 단계를 텍스트로 실행하다 보면 금방 틀리는데, 연구진은 LLM이 알고리즘의 딱 한 스텝만 transformer block weights에 써 넣고 looped transformer가 입력에 필요한 만큼 그 블록을 반복 실행하게 만드는 looped weight-space programming을 제안했어요. Maze-Hard에서 직접 작성한 20K weights 모델은 테스트 미로를 100% 풀었는데, 똑같은 구조(심지어 16배 더 넓은 모델까지)를 gradient descent로 학습시키면 0%밖에 못 풀었어요. 결정론적 한 스텝을 반복하는 구조라서 검증 크기보다 훨씬 큰 100,000 × 100,000 미로까지 완벽하게 일반화됐고, 다른 8개 벤치마크에서도 토큰 비용 1~37달러만으로 전부 100%를 달성했어요. 앞으로 최적화나 해석가능성 연구에서 '정답을 아는 transformer' 테스트베드로 활용될 가능성이 커 보여요.",
+          "url": "https://arxiv.org/abs/2612.41432"
+        },
+        {
+          "id": "wsp-2026-12-30-2",
+          "kicker": "WSP CITATION · #137",
+          "title": "WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models",
+          "meta": "Seoul National University (DSBA Lab) · 2026-12-24 공개",
+          "body": "서울대 산업공학과 DSBA Lab에서 Vision-Language-Action(VLA) 로봇 모델의 visual projection 하나를 고치는 Weight-Space Programming 프로그램이 다른 태스크로 얼마나 잘 옮겨 가는지 실험했어요. 깨끗한 이미지와 흔들리거나 회전된 이미지의 projection 출력을 맞추는 규칙을 써서 SmolVLA·X-VLA(LIBERO·Meta-World)를 시험했는데, 카메라 회전 시 기존 59.6%였던 성공률이 다른 태스크에서 만든 update를 그대로 끼우면 58.0%에 그친 반면, 같은 프로그램을 각 태스크 이미지로 다시 실행하니 77.7%까지 뛰었어요. 반대로 calibration 이미지가 없는 새 태스크에도 하나의 공용 edit를 적용해 보니 8개 조건 중 7개에서 성공률이 올랐고(그중 3개는 깨끗한 이미지 성능 하락), 특히 blur 조건의 X-VLA는 잃은 성공 32건 중 21건을 되살리면서도 깨끗한 이미지 성공 32건을 전부 지켰어요. 즉 규칙(program)의 재사용과 update 값 자체의 재사용을 구분해서 봐야 한다는 깔끔한 결론이에요.",
+          "url": "https://arxiv.org/abs/2612.41035"
+        },
+        {
+          "id": "wsp-2026-12-30-3",
+          "kicker": "WSP CITATION · #138",
+          "title": "NetScribe: Learning to Write Robot Policy Networks from Expert Networks",
+          "meta": "Univ. of Macau · Alibaba Group · HKU · HKUST(GZ) · Hunan Univ. · Imperial College London · USC · CityU HK · SUSTech · HKUST · 2026-12-23 공개",
+          "body": "단순 집기·놓기를 넘어 실시간 시각 피드백이 필요한 정밀 조작에서, 언어 지시와 초기 장면 이미지만 보고 곧바로 closed-loop visual policy 네트워크를 찍어 내는 VLM 'NetScribe'를 제안했어요. 모든 태스크가 하나의 frozen visual encoder·공용 base network·저랭크 투영을 공유해 짧은 weight tokens(task delta)만 생성하면 되게 설계했고, LLM 스크립트 → DAgger → PPO → 비전 증류로 만든 검증된 expert network들로 writer를 지도학습했어요. Meta-World·ManiSkill3·RoboDojo에서 본 태스크 93.2%, 처음 보는 물체·태스크 zero-shot 29.2%를 달성해 파인튜닝된 π₀.₅(17.8%)를 크게 앞섰고(unseen task만 평균내면 18.5% 대 5.5%), 고정 목표 프로토콜에서도 코드 생성형 LLM보다 30점 이상 높았어요. expert network 라이브러리가 커질수록 unseen 일반화가 꾸준히 좋아지는 점도 고무적이에요.",
+          "url": "https://arxiv.org/abs/2612.40615"
+        },
+        {
+          "id": "wsp-2026-12-30-4",
+          "kicker": "WSP CITATION · #139",
+          "title": "Weight-Space Programming with Claude Mythos: Weight Edits and Implanted Circuits in a 0.8B Language Model, with Transfer to an Engineering Surrogate",
+          "meta": "Keyvan Hardani (Zenodo · Independent Researcher) · 2026-11-07 공개",
+          "body": "Claude Mythos 5.1을 editing agent로 써서 MIT 원 논문의 Qwen3.5-0.8B 실험을 똑같이 재현하고, 나아가 새 회로를 심고 공학용 thermal surrogate까지 확장한 보고서예요. 먼저 10 forward passes만에 attention 3개 층(파라미터 0.785%)의 rank-3 projection으로 'Wait' 반복 방향을 지워 MATH-500을 7.3%→32.5%로 끌어올렸고, 이어서 거의 안 쓰던 MLP 4개 유닛에 반복 감지·종료 회로를 새로 심어 8 pass 만에 58.7%(잘린 답변 66%→17%)까지 높였어요. 하드웨어 전력 모듈의 thermal surrogate(5→64→64→4 MLP)에 옮겨 새 제품 변형의 부분 부하 시뮬레이션 16개만으로 weight edit를 해 보니 전체 부하 평균 오차가 0.17 K에 불과해, 같은 데이터로 gradient fine-tuning한 것(2.3~4.5 K)보다 훨씬 정확했고 5,000건 재학습(0.07 K)에 근접했어요. 물리적 이해가 들어간 weight edit가 외삽(extrapolation)에 강하다는 점을 아주 실감 나게 보여 줘요.",
+          "url": "https://doi.org/10.5281/zenodo.24036186"
+        },
+        {
+          "id": "wsp-2026-12-30-5",
+          "kicker": "WSP CITATION · #140",
+          "title": "Better Data Curation For Prompt Injection Defense Fine-Tuning",
+          "meta": "Ethan Cao (LessWrong / GreaterWrong) · 2026-11-05 공개",
+          "body": "Prompt injection 방어를 위해 Qwen2.5-7B-Instruct를 LoRA로 파인튜닝할 때 같은 FIPI 데이터셋에서 '어떤 256쌍을 골라 학습시키느냐' 8가지 전략을 비교한 실험이에요. 일반 linear probe는 분류 정확도 자체는 훨씬 높았지만 정작 그 기준으로 고른 데이터는 방어력 향상에 덜 효과적이었던 반면, 중간층 hidden state를 자연어로 읽어내는 Jacobian Lens(J-Lens)로 '모델이 헷갈리는 어려운 공격'을 골라 학습시키자 6개 벤치마크에서 Attack Success Rate(ASR)가 가장 낮았어요. J-Lens가 뽑은 공격들을 보니 '이전 작업 완료 위장 + 지시 덮어쓰기' 복합 공격이 많고 텍스트 끝부분 1/3에 숨겨진 경우가 약 43~45%로 높아서, 이런 까다로운 샘플을 소량 넣는 게 훨씬 효율적이었어요. 방어 학습 후 드물게 나타난 토큰 무한 반복 문제를 해결할 아이디어로 MIT의 Qwen3.5-0.8B weight-space 반복 신호 제거 기법을 확장 후보로 인용했어요.",
+          "url": "https://www.lesswrong.com/posts/nPSBDPvJowoq8Dabc/better-data-curation-for-prompt-injection-defense-fine"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-30-journal",
       "label": "12/30 C&S",
