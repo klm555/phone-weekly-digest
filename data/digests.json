@@ -1,6 +1,23 @@
 {
-  "updated_at": "2026-12-30T19:03:51+09:00",
+  "updated_at": "2026-12-31T06:32:13+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-31-journal",
+      "label": "12/31 CMAME",
+      "date": "2026-12-31 Thursday",
+      "headline": "지반 대변형을 멀티 해상도로 푸는 HKUST의 mesh-grading C¹ MPM",
+      "sub": "CMAME Vol. 466 · ELI5 요약 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "journal-cmame-S0045782526009680",
+          "kicker": "CMAME · VOL. 466 · #119697",
+          "title": "A unified framework for mesh-grading C¹-continuous material point method",
+          "meta": "HKUST (Dept. of Civil and Environmental Engineering) · 2026-12-29 공개",
+          "body": "홍콩과기대(HKUST) 토목환경공학과 연구진이 흙이 크게 무너지는 localized large deformation 문제를 효율적으로 풀기 위해, 중요한 곳만 격자를 촘촘하게 쪼개는 hierarchical mesh-grading MPM을 C¹-continuous weight functions로 통합했어요. generalized interpolation material point(GIMP) 방식을 토대로 크기가 다른 격자 경계의 hanging nodes 처리법 두 가지(독립 자유도 유무)를 transition zones 안에서 하나로 묶어 cell-crossing error를 줄이면서 quadratic B-splines까지 자연스럽게 품었어요. 여기에 특정 세분화 구간의 negative nodal weights 방지, particle support domain 조정을 통한 B-spline stress discontinuity 제거, 그리고 weighted least-squares 재구성으로 volumetric locking 완화 기법까지 더해 수치적 안정성을 챙겼어요. strip footing, Lamb's wave propagation, 강진 지반 응답(free field under strong shaking), 동적 사면 붕괴(slope failure under dynamic loading) 등 5개 예제로 지반공학(geotechnical engineering)에서의 높은 활용 가능성을 입증했어요.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045782526009680"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-30-wsp",
       "label": "12/30 WSP",
