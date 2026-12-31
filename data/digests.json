@@ -1,6 +1,23 @@
 {
-  "updated_at": "2026-12-31T19:11:06+09:00",
+  "updated_at": "2027-01-01T06:33:37+09:00",
   "daily": [
+    {
+      "id": "daily-2027-01-01-journal",
+      "label": "1/1 C&S",
+      "date": "2027-01-01 Friday",
+      "headline": "충격량을 보존해 4차 정확도를 얻는 준해석적 시간적분법",
+      "sub": "C&S Vol. 335 · ELI5 요약 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "journal-cs-S0045794926005183",
+          "kicker": "C&S · VOL. 335 · #108614",
+          "title": "A semi-analytical time integration method for linear second order systems based on impulse-preserving Heaviside series and the generalized integrating factor",
+          "meta": "State Univ. of Santa Catarina (UDESC) · Federal Univ. of Santa Catarina (UFSC) · 2026-12-30 공개",
+          "body": "브라질 산타카타리나 주립대(UDESC)와 연방대(UFSC) 연구진이 linear second-order structural dynamics 시스템을 더 정확하고 빠르게 푸는 semi-analytical time integration method를 제안했어요. 시스템의 자유 진동(homogeneous solution)은 Generalized Integrating Factor로 오차 없이 정확하게 계산하고, 시간에 따라 변하는 외력(loading)은 각 time step의 평균 충격량(impulse)을 그대로 보존하는 Heaviside series 다항식으로 근사했어요. 이렇게 하중의 면적(impulse)을 놓치지 않고 다루면 별도 복잡한 단계 없이도 nodal interpolation보다 2배 높은 4th-order accuracy(속도는 3rd-order)를 얻을 수 있어요. 실제 비대칭 vibroacoustic finite element(FE) 모델에 적용했을 때도 똑같은 modal basis 안에서 적분 오차가 기존 nodal interpolation보다 약 400배 작게 나와, 큰 구조·진동 모델의 효율적인 해석에 잘 맞는 결과예요.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045794926005183"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-31-wsp",
       "label": "12/31 WSP",
