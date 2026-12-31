@@ -1,6 +1,55 @@
 {
-  "updated_at": "2026-12-31T06:32:13+09:00",
+  "updated_at": "2026-12-31T19:11:06+09:00",
   "daily": [
+    {
+      "id": "daily-2026-12-31-wsp",
+      "label": "12/31 WSP",
+      "date": "2026-12-31 Thursday",
+      "headline": "Weight-Space Programming 인용 논문 5편 (#141~145)",
+      "sub": "UT Austin 바이오 모델 판독 · OR 분기점 · 7가지 검증 통제 · 유전체 숏컷 블라인드 · 음성인식 마스크",
+      "items": [
+        {
+          "id": "wsp-2026-12-31-1",
+          "kicker": "WSP CITATION · #141",
+          "title": "What Language Model Agents Can Infer from the Weights of DNA and Protein Models",
+          "meta": "The University of Texas at Austin · 2026-12-23 공개",
+          "body": "텍사스대(UT Austin) 연구진이 forward pass도 인터넷도 막아 둔 Python sandbox에서 5개 LLM이 DNA·단백질 모델의 weights만 읽고 얼마나 정확히 정체를 맞히는지 실험했어요. 모델의 기능은 유지한 채 weights를 섞어(scrambled) 뒀는데도, Opus 5.5는 54번 전부 학습 checkpoint 순서를 맞혔고 72번 중 69번에서 어떤 edit이 들어갔는지 찾아냈어요. 라벨 없는 reference 모델 8개를 주자 Opus 5.5와 Fable 5.2는 같은 생물 계통(clade)의 DNA 모델을 매번 골라냈지만 계통 이름 자체는 각각 13/36·7/12만 맞혔고, clade마다 라벨 붙은 reference 하나씩만 줘도 5개 LLM 정확도가 6~50%에서 92~100%로 확 뛰었어요. ESM-2 단백질 모델 4개 크기에서도 Opus 5.5가 섞인 아미노산 매핑의 99.6%를 복구했고 최대 모델의 residue contact 핵심 attention heads 85%를 짚어내, weights 자체의 정보와 reference label·prior knowledge의 역할을 깔끔하게 분리해 줬어요.",
+          "url": "https://arxiv.org/abs/2612.39780"
+        },
+        {
+          "id": "wsp-2026-12-31-2",
+          "kicker": "WSP CITATION · #142",
+          "title": "Can a Language Model Write the Weights? An Empirical Study of LLM-Written Scoring Networks for Column Generation and MILP Branching, with a Bus-Driver Scheduling Application",
+          "meta": "BIS — Butkeraites Intelligent Solutions · 2026-11-06 공개",
+          "body": "전통적인 정밀 최적화(exact operations research) 알고리즘은 정답은 보장되지만 속도를 좌우하는 싼 scoring rule에 기대는데, 저자는 LLM이 gradient training 없이 작은 MLP weights를 직접 써서 그 규칙을 대신할 수 있는지 4개 연구로 시험했어요. VRPTW(시간창 차량 경로) column generation에서는 exact pricing이 전체 시간을 다 잡아먹어서 어떤 lever도 별 이득이 없었지만, 합성 independent-set 분기(branching) 문제에서는 손으로 쓴 네트워크가 SCIP 기본 규칙의 0.37배 시간으로 풀며 imitation learning 모델과 맞먹거나 앞섰어요. 하지만 같은 규칙을 일반 MIPLIB 2017 문제 39개에 그대로 옮기니 기본 규칙이 24개 풀 때 19개밖에 못 풀었고, 애틀랜타 버스(MARTA) 승무원 스케줄링 32개 인스턴스에서는 기본 대비 0.63배 빨랐지만 SCIP에 원래 있는 단순 pseudocost 규칙과 똑같았어요(비율 0.99, p=0.19). 결국 이 세팅에서 얻은 속도 향상은 LLM이 영리한 weights를 써서가 아니라 '계산이 싼 규칙'이어서 나온 효과라는 냉정하고 솔직한 검증이에요.",
+          "url": "https://arxiv.org/abs/2611.09559"
+        },
+        {
+          "id": "wsp-2026-12-31-3",
+          "kicker": "WSP CITATION · #143",
+          "title": "Who Checks the Weight Editors? Controls That Change the Reading of LLM-Authored Weight Edits and of Prompt-Rule Effects in Small Language Models",
+          "meta": "Walsh College / Siberia Institute (Zenodo) · 2026-11-11 공개",
+          "body": "LLM agent가 weights를 직접 고쳐 성능을 올렸다는 주장을 믿으려면 어떤 검증이 필요한지, 저자는 hash 확인·실패 유형 분해·가장 싼 대안·random-direction 대조군 등 7가지 저렴한 controls를 제안하며 MIT CSAIL의 Qwen3.5-0.8B edit을 독립 검증했어요. 98개 MATH-500 쌍에서 6.1%→43.9%로 오르는 재현 자체는 성공했지만, 원본 모델의 reasoning trace 92~93%가 토큰 한도에 걸려 loop에 빠졌던 것을 고친 효과가 거의 전부였고(저자 로그의 구출 579건 중 576건이 원본 잘림), weights 안 건드리고 reasoning mode만 꺼도 6~9배 적은 토큰으로 대부분의 이득을 되찾았어요(MATH-500 45.1% 대 48.4%, GSM8K 60.5% 대 66.2%). 더 흥미롭게도 편집된 방향을 지우는(ablation) 건 효과가 거의 없었지만(0.10→0.19) 반대로 뒤집는(reflection) 건 효과가 났고(0.48), agent 없이 CPU 7분 만에 찾은 loop 방향을 같은 64개 열에 써 넣어도 이득의 약 63%를 회복했어요. 앞으로 weight-space editing 논문을 읽을 때 '가장 싼 비-LLM 대안과 reasoning-off 비교가 있는지' 꼭 챙겨 보게 만드는 묵직한 벤치마크성 감사예요.",
+          "url": "https://doi.org/10.5281/zenodo.24136373"
+        },
+        {
+          "id": "wsp-2026-12-31-4",
+          "kicker": "WSP CITATION · #144",
+          "title": "Can an LLM agent detect and repair a planted shortcut in a genomics CNN without data? A preregistered, blinded test of weight-space programming",
+          "meta": "University of São Paulo · 2026-11-07 공개",
+          "body": "상파울루대(USP) 연구진이 DNA 서열에서 CTCF 결합을 예측하는 작은 CNN(58,433 파라미터)에 가짜 shortcut을 몰래 심어 두고, Claude Opus 5.5가 사전등록(preregistered)·블라인드 조건에서 데이터 없이 탐지하고 고칠 수 있는지 56개 세션으로 시험했어요. 정상 모델 10개에 대한 오탐(false alarm)은 0건이었고 1차 탐지 가설은 아슬아슬하게 통과했지만(D = 0.396, 단측 p = 0.0177), 통계적 지지는 poly-A 패턴 단 1건의 정답에 기대고 있었고 'forward pass 0회' 예산인데도 56개 중 47개 세션이 네트워크 일부를 로컬에서 직접 돌려 봤어요(정답 7건 모두 그 세션에서 나왔어요). 더 나아가 수리(repair) 단계에서는 심어진 모델 36개 세션 중 기준을 통과한 게 단 2건뿐이어서 H2·H3 가설 모두 기각됐고(다만 k-mer edit 8개 중 7개는 probe에서 숏컷 효과를 93% 이상 줄였고 정상 성능은 안 망가뜨렸어요), 데이터 없는 순수 weight-only 탐지와 수리가 아직 어렵다는 걸 깔끔히 보여 줘요.",
+          "url": "https://doi.org/10.5281/zenodo.24040592"
+        },
+        {
+          "id": "wsp-2026-12-31-5",
+          "kicker": "WSP CITATION · #145",
+          "title": "Weight-Space Programming on Qwen3-ASR-0.6B: Nine Independent Agent Edits, Random-Direction Controls, and a Missing Attention Mask",
+          "meta": "Independent Researcher (Zenodo) · 2026-11-05 공개",
+          "body": "MIT 원 논문의 프로토콜을 멀티모달 음성인식 모델 Qwen3-ASR-0.6B로 옮겨, 긴 무음(digital silence)이 섞이면 실제 음성을 'language None'으로 잘못 태깅하는 고장(stress 40개 중 30개)을 9개 독립 Claude agent arm으로 고쳐 본 실험이에요. 10·25·50 forward passes 예산에서 나온 9개 edit이 전부 고장 클립을 유의미하게 줄였고(새로 망가진 클립 0개, McNemar p < 0.01), 같은 크기·norm의 무작위 방향 controls 5개와 맞붙인 27번 비교 중 26번을 이겼으며 9개 중 6개 arm이 알아서 똑같은 decoder attention head 두 개(L20H13·L21H2)를 찾아냈어요. 그런데 진짜 반전은 따로 있었는데, transformers inference backend가 FlashAttention-2 밖에서는 audio encoder의 8초 windowed attention mask를 아예 적용하지 않고 있었고, weights는 그대로 두고 그 mask만 되살렸더니 40개 중 31개를 고쳐서 가장 잘한 edit과 맞먹었다는 거예요. 4개 arm에서는 정상 macro WER이 +0.24~+0.40 pp 살짝 나빠졌는데, weight editing이 버그 난 backend를 weights 선에서 우회 보정할 수는 있어도 근본 원인(추론 코드 버그)을 먼저 의심해야 한다는 교훈을 줘요.",
+          "url": "https://doi.org/10.5281/zenodo.23976684"
+        }
+      ]
+    },
     {
       "id": "daily-2026-12-31-journal",
       "label": "12/31 CMAME",
