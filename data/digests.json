@@ -1,6 +1,23 @@
 {
-  "updated_at": "2027-01-01T19:08:39+09:00",
+  "updated_at": "2027-01-02T06:33:04+09:00",
   "daily": [
+    {
+      "id": "daily-2027-01-02-journal",
+      "label": "1/2 CMAME",
+      "date": "2027-01-02 Saturday",
+      "headline": "구조 해석과 위상 최적화를 한 번에 굴리는 Nesterov 역학",
+      "sub": "CMAME Vol. 466 · ELI5 요약 · 한 문장 내 한·영 60:40",
+      "items": [
+        {
+          "id": "journal-cmame-S0045782526010042",
+          "kicker": "CMAME · VOL. 466 · #119734",
+          "title": "Nesterov dynamics for simultaneous analysis and design: Fiber orientation and topology optimization",
+          "meta": "IST Lisboa · Bauhaus-Univ. Weimar · 2026-12-31 공개",
+          "body": "리스본대(IST)와 바우하우스대(Bauhaus-Univ. Weimar) 연구진이 topology optimization과 fiber-orientation 설계를 매 step마다 equilibrium solve를 중첩(nesting)하는 대신 하나의 damped mechanical system으로 묶어 동시에 푸는 simultaneous analysis and design(SAND) 방법을 제안했어요. 구조(structure)는 평형으로 천천히 풀리면서(relax), 설계 변수(design)는 관성이 붙은 Nesterov-type dynamics를 따라 움직여 단 한 번의 element pass만으로 residual과 design force를 adjoint 없이 같이 얻어내요. 여기에 subassembly inequality로 구한 elementwise design mass와 기존 factorization·multigrid를 여러 step 재사용하는 전략을 더하니, 별도 linear solve 부담을 크게 줄여 2D에선 대부분 0.25% 오차 안에서(전체 2.8% 이내) factorization 횟수를 2~12배 아낄 수 있었어요. 실제 3D cantilever에서도 nested optimizer가 301번 쓸 factorization을 75번(시간 29%)으로 줄였고, 최대 1.68×10⁷개 hexahedra 메쉬의 compliant mechanism과 fiber-reinforced beam까지 깔끔하게 설계했어요.",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0045782526010042"
+        }
+      ]
+    },
     {
       "id": "daily-2027-01-01-wsp",
       "label": "1/1 WSP",
