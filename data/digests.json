@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T06:33:37+09:00",
+  "updated_at": "2027-01-01T12:21:58+09:00",
   "daily": [
     {
       "id": "daily-2027-01-01-journal",
@@ -2010,6 +2010,64 @@
     }
   ],
   "weekly": [
+    {
+      "id": "weekly-2026-12-27",
+      "label": "12/27 (일)",
+      "date": "2026-12-27 Issue",
+      "headline": "2026 in Review: Decision Models, Math Breakthroughs, Physical AI, Personal Agents, Software Factories",
+      "sub": "DeepLearning.AI The Batch · 연말 특별호 · 한영 60:40",
+      "items": [
+        {
+          "id": "w-20261227-1",
+          "kicker": "1 · ANDREW NG LETTER",
+          "title": "AI doom 너머, 2026년의 실질적 기술 진보와 2027년 AI Engineering",
+          "meta": "Happy Holidays · 2026 Year-End Special",
+          "body": "뉴스에는 늘 AI doom 이야기가 넘치지만, The Batch를 꾸준히 챙겨 온 독자라면 2026년 한 해 동안 실제로 얼마나 큰 beneficial progress가 있었는지 보았을 거라고 Andrew Ng이 짚었어요. 아직 해결해야 할 engineering problem이 많이 남아 있는 만큼, 지금이야말로 AI Engineering skill을 갈고닦고 2027년을 긍정적으로 맞이할 좋은 타이밍이라고 전했어요.",
+          "url": "https://www.deeplearning.ai/the-batch/",
+          "span2": true
+        },
+        {
+          "id": "w-20261227-2",
+          "kicker": "2 · 2026 IN REVIEW · DECISION MODELS",
+          "title": "System 1 모델의 부상: 빠르고 싼 Decision Models",
+          "meta": "TypeSafe AI Jev · Vals.ai 최대 194배 속도·1/498 비용 · RLCD",
+          "body": "토큰을 많이 쓰는 느린 LLM reasoning 대신, software routing·classification·prompt-injection defense에 특화된 fast, cheap non-generative 'System 1' decision model들이 2026년에 본격 등장했어요. TypeSafe AI의 Jev는 Vals.ai 평가에서 잘 정의된 소형 태스크 기준 GPT-6 Astra급 성능을 최대 194배 속도·1/498 비용으로 냈고, 출시 사흘 만에 open source 모델과 Cloudflare(Clef, Clairic)·Grafana(Gavel-1)·PostHog(Jeeves)·Gong(GongCue) 및 OpenAI·Google·AWS·Microsoft·Perplexity의 multimodal decision model이 잇따랐어요. 인간 선호(RLHF) 대신 calibrated accuracy를 보상하는 RLCD 등으로 학습해 software 안에서 더 예측 가능하고 신뢰성 있게 동작하는 점이 핵심이에요.",
+          "url": "https://www.deeplearning.ai/the-batch/"
+        },
+        {
+          "id": "w-20261227-3",
+          "kicker": "3 · 2026 IN REVIEW · MATHEMATICS & SCIENCE",
+          "title": "AI가 바꾼 수학과 과학: 증명 혁명, 반발, post-quantum 경고",
+          "meta": "OpenAI 722편 · Navier-Stokes·Riemann 미검증 주장 · Claude Conjectures",
+          "body": "AI-assisted proof가 전통적인 수학 연구 흐름을 뒤흔들며, OpenAI는 GitHub에 증명·부분 증명 논문 722편을 공개하고 Simons Foundation에 $5M를 지원했어요. 하반기에는 Anthropic의 Levent Alpöge와 NYU Tristan Buckmaster가 AI 에이전트를 써서 unforced Navier-Stokes finite-time blowup과 Riemann hypothesis 증명을 잇달아 주장했지만 아직 독립 검증은 끝나지 않았고, 저자조차 직관적 의미를 다 설명하지 못하는 상황이 벌어졌어요. 이에 반발해 1,300명 이상의 학자가 Association for Human Mathematics(AI-free caucus 650명+)를 만들었고, 생물학에선 Anthropic이 Claude Conjectures와 최대 $100M wet-lab 지원금을 내놓았으며, NSA와 frontier lab들은 암호 체계 위협에 대비한 긴급 post-quantum migration을 경고했어요. Terence Tao는 이 변화를 'new Industrial Revolution'이라 표현했어요.",
+          "url": "https://www.deeplearning.ai/the-batch/"
+        },
+        {
+          "id": "w-20261227-4",
+          "kicker": "4 · 2026 IN REVIEW · PHYSICAL AI & ROBOTICS",
+          "title": "API로 내려받는 로봇 두뇌와 미·중 Robotics Cold War",
+          "meta": "중국 $13.2B · 미국 $12.1B · Gemini Robotics 2.5 · World Models",
+          "body": "2026년 로보틱스 투자는 상반기에 이미 역대 연간 기록을 넘겨 중국 $13.2B(9월까지)·미국 $12.1B가 몰렸고, DeepMind의 Gemini Robotics 2.5(Mercedes-Benz 부품 분류 96% 성공), Skild AI의 S1, Physical Intelligence의 π1(API 개방), Black Forest Labs의 FLUX 3 Action 등 다운로드·호출형 robot foundation model이 쏟아졌어요. Nvidia DreamDojo·Cosmos 3, Google Genie 4, World Labs Atlas(AMD가 약 $8.2B에 인수·Robotec.ai 추가 인수), Nvidia Alpamayo 로봇 버전처럼 world model과 자율주행 모델이 훈련·제어를 이끌었고, OpenAI는 11월 별도 로보틱스 팀을 해체해 본체 연구 조직에 통합했으며 Meta는 Assured Robot Intelligence를 인수, Jeff Bezos의 Project Prometheus는 $12B를 유치했어요. 다만 상반기 전 세계 휴머노이드 19,100대의 97%가 중국산인 가운데 7월 미국 FCC 수입 규제와 연말 중국 수출 통제가 맞붙었고, Physical Intelligence의 매출 공백(10월 기준)과 Waymo의 고속도로 운행 중단처럼 상업화는 2027년 과제로 남았어요.",
+          "url": "https://www.deeplearning.ai/the-batch/"
+        },
+        {
+          "id": "w-20261227-5",
+          "kicker": "5 · 2026 IN REVIEW · PERSONAL AGENTS",
+          "title": "일상 속으로 들어온 Personal Agents: Dots, Muse, 새 Gemini",
+          "meta": "OpenClaw · ChatGPT Wallet · Muse Charm · Claude Duet",
+          "body": "연초엔 OpenClaw·Hermes Agent처럼 DIY 개발자 위주였던 personal AI agent가 연말 들어 빅테크의 대중적 제품으로 확 확산됐어요. OpenAI는 2월 OpenClaw 창시자 Peter Steinberger를 영입하고 12월 ChatGPT Plus에 이메일 답장·식당 예약·장보기와 승인 기반 결제(ChatGPT Wallet)를 지원하는 Dots를 출시했고, Meta는 Moltbook 인수와 함께 휴대형 Muse Charm을, Google은 전화 걸기·메일 분류·티켓 구매를 한 대화에서 이어 가는 새 Gemini를, Anthropic과 Microsoft는 Claude Duet과 Copilot Studio 실시간 음성 에이전트를 선보였어요. 2022년 ChatGPT moment에 비견되는 이 agentic turn은 2027년에 개인을 넘어 관계·커뮤니티 공유로 확장될 전망이에요.",
+          "url": "https://www.deeplearning.ai/the-batch/"
+        },
+        {
+          "id": "w-20261227-6",
+          "kicker": "6 · 2026 IN REVIEW · SOFTWARE FACTORIES",
+          "title": "Agents에서 Software Factories로: 코딩보다 어려워진 검증·배포",
+          "meta": "16개 Claude C 컴파일러 · Uber PR 70%+ · NBER 50만 개발자 연구",
+          "body": "개별 코딩 에이전트를 넘어 여러 에이전트가 역할별로 병렬 협업하고 자동 테스트로 통과시키는 software factory가 실전에 들어왔어요 — Claude 16개가 $20k 미만으로 10만 줄 C 컴파일러를 작성(Linux 커널 빌드)했고, Uber에선 pull request의 70% 이상을 에이전트가 만들었으며 Warp Factories 베타도 열렸지만, HumanLayer처럼 사람이 코드를 안 읽다 못 고치는 버그가 쌓여 바닥부터 다시 짠 실패 사례도 나왔어요. NBER의 GitHub 개발자 50만 명+ 연구는 자율 코딩 에이전트가 commit 수는 3배 이상 늘렸지만 실제 release는 30% 증가에 그쳤고, OpenAI에서도 build/test/release 부하가 6개월 만에 약 10배 늘었음을 보여 줬어요. METR 기준으로 자동 검증 가능 태스크에서 최상위 모델의 50% 성공 time horizon이 최대 27시간(약 3.6개월마다 2배)에 도달한 지금, 2027년의 관건은 명확한 spec·테스트와 검증 주체(사람 vs 에이전트)예요.",
+          "url": "https://www.deeplearning.ai/the-batch/"
+        }
+      ]
+    },
     {
       "id": "weekly-2026-12-18",
       "label": "12/18 (금)",
