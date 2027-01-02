@@ -1,6 +1,55 @@
 {
-  "updated_at": "2027-01-02T06:33:04+09:00",
+  "updated_at": "2027-01-02T19:03:47+09:00",
   "daily": [
+    {
+      "id": "daily-2027-01-02-wsp",
+      "label": "1/2 WSP",
+      "date": "2027-01-02 Saturday",
+      "headline": "Weight-Space Programming 인용 논문 5편 (#151~155)",
+      "sub": "칭화대 체계적 점검 · 이종 아키텍처 무경사 전이 · FL 라벨 누출 · 결정론적 컴파일러 · V2W 콘센트 삽입",
+      "items": [
+        {
+          "id": "wsp-2027-01-02-1",
+          "kicker": "WSP CITATION · #151",
+          "title": "A Systematic Study into Weight-Space Programming",
+          "meta": "Tsinghua University (College of AI) · 2026-12-30 공개",
+          "body": "칭화대 연구진이 GPT-6.2 Astra를 reader이자 writer로 삼아 CNN·ViT·GPT-2 계열 모델의 weight 읽기·쓰기·전이를 체계적으로 검증했어요. 이미지나 forward pass 없이 CIFAR-10 모델의 섞인 출력 라벨을 읽을 때 순수 숫자만 보면 CNN 4/10·ViT 2/10에 그쳤지만, Python으로 matrix multiplication·decomposition을 허용하자 두 모델 모두 10/10을 완벽히 맞혔어요. 반대로 weight 쓰기에선 학습 데이터 기반 fitting을 열어 줘야 CIFAR-10 정확도가 CNN 31%→67%·ViT 31%→56%로 뛰었고, 그래도 여전히 backpropagation(BP)에는 못 미쳤어요. 100M teacher를 50M student로 weights만으로 옮기는 일도 거의 무작위 수준에 머물렀지만, 흥미롭게도 작성된 LM들은 5개 passage 기반 contextual retrieval 태스크 전부에서 BP 모델을 이겨 특정 용도의 잠재력을 보여 줬어요.",
+          "url": "https://arxiv.org/abs/2612.48142"
+        },
+        {
+          "id": "wsp-2027-01-02-2",
+          "kicker": "WSP CITATION · #152",
+          "title": "Transferless Transfer Learning: Zero-Gradient Cross-Architecture Skill Compilation in Weight Space",
+          "meta": "Islamic Univ. of Technology / United International Univ. · 2026-12-30 공개",
+          "body": "방글라데시 연구진이 아키텍처가 전혀 다른 모델 사이에 gradient도, 받는 쪽(recipient) 라벨도 없이 분류 스킬을 직접 심는 Transferless Transfer Learning(TTL)을 내놨어요. 라벨 없는 텍스트로 donor와 recipient의 hidden state 사이 선형 변환을 맞추고, 일반 글에서 거의 조용한 마지막 layer MLP 뉴런 5~29개(전체 weights의 0.0015~0.036%)만 골라 task prompt에서만 열리는 gated circuit으로 덮어쓰는 방식이에요. 124M~7.6B 4개 모델 계열에서 random-direction control 대비 14.5~79.3 pp 앞섰고, GPT-2 AG-News에선 85.5%로 튜닝된 KL-정규화 rank-8 LoRA와 동률을 이루며 perplexity 증가 0·무관한 프롬프트 drift 3배 이상 감소를 기록했어요. 한 GPT-2 체크포인트에 4개 스킬을 함께 넣어도 forgetting이 0.2 pp 이하였지만, 프롬프트 표현을 바꾸면 gate가 흔들리고 자유 생성 오류는 못 고치는 한계도 솔직하게 밝혔어요.",
+          "url": "https://arxiv.org/abs/2612.47920"
+        },
+        {
+          "id": "wsp-2027-01-02-3",
+          "kicker": "WSP CITATION · #153",
+          "title": "One Inference, Two Uses: When LLM-Based Bias Repair in Federated Learning Leaks Client Label Distributions",
+          "meta": "Hiroshima Univ. / Tongling Univ. / Univ. of Aizu · 2026-12-30 공개",
+          "body": "히로시마대·아이즈대 등 연구진은 연합학습(federated learning, FL) 서버가 output layer weights를 LLM에 텍스트로 넘겨 편향(bias)을 고치는 편리한 기능이 그대로 개인정보 유출 위험이 된다고 경고했어요. 4개 데이터셋(스마트폰 활동 UCI HAR 포함)의 블라인드 비교에서 global bias repair 효과는 실제 class prior 대비 일부만 회복하는 수준으로 작았어요. 하지만 똑같은 추론을 개별 기기(device)의 1라운드 업데이트에 적용하자, 저렴한 상용 LLM도 기기별 private label 순위를 Spearman 0.50~0.75로 복원해 전용 공격 규칙(0.80~0.89)에 바짝 다가갔고 심지어 묻지 않아도 gradient 관계식까지 스스로 설명했어요. 클라이언트 측 clipping과 약한 Gaussian noise는 후반 라운드만 가릴 뿐 1라운드 업데이트는 못 막아서, LLM 기반 FL 디버깅 도구는 초기 기기 업데이트를 민감 데이터로 다뤄야 한다는 결론이에요.",
+          "url": "https://arxiv.org/abs/2612.47906"
+        },
+        {
+          "id": "wsp-2027-01-02-4",
+          "kicker": "WSP CITATION · #154",
+          "title": "Weight-Space Programming as Compilation",
+          "meta": "Technical University of Munich (TUM) · 2026-12-29 공개",
+          "body": "뮌헨공대(TUM) 저자는 비싸고 불투명한 닫힌 LLM 반복 탐색 대신, 읽을 수 있는 Python 로직 작성과 PyTorch weights 생성을 깔끔히 분리한 오픈소스 결정론적 프레임워크 `wsp-compiler`를 제안했어요. Gradient descent도 LLM의 float 직접 작성도 없이 핵심 WSP 작업을 splicing·fingerprinting·AST lowering·pruning 4가지 단순 연산으로 환원하니, 8개 WeightBench 태스크에서 forward pass 0회·간섭 0으로 평균 0.962점을 찍으며 frontier LLM 기준선을 넘었어요. 더 나아가 정확한 A* 탐색이나 3-layer RISC CPU가 담긴 formal verification looped Transformer를 만들고, 고정된 compiled planner를 통해 역전파해서 비전 망이 라벨 없이 장애물·지형을 배우게 하거나 Qwen2.5-0.5B에 단일 뉴런 safety LoRA를 붙여 바이오 보안 프롬프트 99%를 정상 생성 훼손 없이 거절하게 했어요.",
+          "url": "https://arxiv.org/abs/2612.46094"
+        },
+        {
+          "id": "wsp-2027-01-02-5",
+          "kicker": "WSP CITATION · #155",
+          "title": "V2W: Vision-Guided Precision Dexterous Manipulation via Weight-Space Programming",
+          "meta": "Huazhong University of Science and Technology (HUST) · 2026-12-29 공개",
+          "body": "화중과기대(HUST) 연구진은 시선 없이 고정 장면에 묶여 있던 기존 로봇 WSP의 한계를 깨기 위해, frozen visual foundation model과 WSP를 결합한 3단계 무학습 프레임워크 V2W를 만들었어요. 1단계에서 고정 시각 모듈이 카메라 스트림으로부터 3D 기하 표현과 객체 추적을 뽑고, 2단계에서 멀티모달 FM이 초기 stateful neural policy의 구조와 weights를 직접 합성한 뒤, 3단계에서 물리 rollout 피드백을 오프라인으로 점검해 policy를 수정해요. 데모 데이터·보상 함수·시뮬레이터·gradient 업데이트 없이도 실제 6-DoF 로봇 팔의 3핀 전원 플러그 정밀 삽입(무작위 위치·자세·방해물·외란 조건)에서 온라인 루프 밖의 단일 고정 V2W 컨트롤러가 5라운드 만에 80.0%, 14라운드 만에 95.5% 성공률을 기록했어요.",
+          "url": "https://arxiv.org/abs/2612.46069"
+        }
+      ]
+    },
     {
       "id": "daily-2027-01-02-journal",
       "label": "1/2 CMAME",
